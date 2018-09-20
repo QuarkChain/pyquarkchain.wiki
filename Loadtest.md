@@ -1,6 +1,4 @@
-# Loadtest
-
-## TLDR
+# TLDR
 
 Running loadtest on QuarkChain is simple.
 
@@ -31,7 +29,7 @@ Running loadtest on QuarkChain is simple.
    ```
 
 
-## Code Pointers
+# Code Pointers
 
 - [12,000 loadtest accounts](https://github.com/QuarkChain/pyquarkchain/blob/master/quarkchain/genesis_data/loadtest.json) are allocated with tokens [through genesis blocks](https://github.com/QuarkChain/pyquarkchain/blob/master/quarkchain/cluster/cluster_config.py#L52) on each shard
 - JSON RPCs are defined in [`jsonrpc.py`](https://github.com/QuarkChain/pyquarkchain/blob/master/quarkchain/cluster/jsonrpc.py)
