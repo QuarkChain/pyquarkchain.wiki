@@ -1,0 +1,44 @@
+# Loadtest
+
+## TLDR
+
+Running loadtest on QuarkChain is simple.
+
+1. Follow the instructions in [README](https://github.com/QuarkChain/pyquarkchain/blob/master/README.md) to setup environment and start a local cluster
+
+    ```bash
+    pypy3 quarkchain/cluster/cluster.py --mine
+    ```
+
+2. Trigger loadtest through `createTransactions ` JSON RPC which requests the cluster to generate transactions on each shard
+
+   **curl**
+
+   ```bash
+   curl -X POST --data ‘{“jsonrpc”:“2.0",“method”:“createTransactions”,“params”:{“numTxPerShard”:12000, “xShardPercent”:10},“id”:0}’ http://localhost:38491
+   ```
+
+   **python**
+
+   ```bash
+   python -c 'import jsonrpcclient; jsonrpcclient.request("http://localhost:38491", "createTransactions", numTxPerShard=10000, xShardPercent=10)'
+   ```
+
+3. Monitor the TPS through `getStats` JSON RPC.
+
+   ```bash
+   python -c 'import jsonrpcclient; tps = jsonrpcclient.request("http://localhost:38491", "getStats")["txCount60s"] / 60; print(tps)'
+   ```
+
+
+## Code Pointers
+
+- [12,000 loadtest accounts](https://github.com/QuarkChain/pyquarkchain/blob/master/quarkchain/genesis_data/loadtest.json) are allocated with tokens [through genesis blocks](https://github.com/QuarkChain/pyquarkchain/blob/master/quarkchain/cluster/cluster_config.py#L52) on each shard
+- JSON RPCs are defined in [`jsonrpc.py`](https://github.com/QuarkChain/pyquarkchain/blob/master/quarkchain/cluster/jsonrpc.py)
+- Command line flags are defined in [`cluster_config.py`](https://github.com/QuarkChain/pyquarkchain/blob/master/quarkchain/cluster/cluster_config.py#L188-L257). Some interesting ones regarding loadtest:
+  - `--num_shards` (default 8) defines the number of shards in the cluster (must be power of 2)
+  - `--num_slaves` (default 4) defines the number of slave servers in the cluster. Each slave server can serve one or more shards. Since each slave server is an independent process, you may want to make this equal to `--num_shards` to utilize as many CPU cores as possible.
+  - `--minor_block_interval_sec` (default 10) defines the target block interval on each shard
+  - `--mine` enables mining as soon as the cluster starts
+  - `--clean` clears any existing data to start a fresh cluster from genesis
+
