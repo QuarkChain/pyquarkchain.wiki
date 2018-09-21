@@ -40,7 +40,8 @@ Running loadtest on QuarkChain is simple.
 
    ```bash
    $ quarkchain/tools/stats
-   shard_size=8,shard_server_count=4
+   shard_size=8
+   shard_server_count=4
    timestamp,tps,pending_tx,confirmed_tx,bps,sbps
    2018-09-20 19:07:40,70.00,584,108200,3.25,0.00
    2018-09-20 19:07:50,133.33,0,112000,3.30,0.00
