@@ -8,7 +8,7 @@ Running loadtest on QuarkChain is simple.
    pypy3 quarkchain/cluster/cluster.py --mine
    ```
 
-2. Trigger loadtest through `createTransactions ` JSON RPC which requests the cluster to generate transactions on each shard
+2. Trigger loadtest through `createTransactions ` JSON RPC which requests the cluster to generate transactions on each shard. `numTxPerShard` <= 12000, `xShardPercent` <= 100
 
    **curl**
 
@@ -37,6 +37,7 @@ Running loadtest on QuarkChain is simple.
    ```
 
 3. Monitor the TPS through `getStats` JSON RPC.
+_TODO: add a script to pull TPS periodically_
 
    ```bash
    python -c 'import jsonrpcclient; tps = jsonrpcclient.request("http://localhost:38491", "getStats")["txCount60s"] / 60; print(tps)'
