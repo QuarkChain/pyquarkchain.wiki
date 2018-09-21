@@ -36,7 +36,7 @@ Running loadtest on QuarkChain is simple.
    SLAVE_S2: I0920 16:38:37.237476 tx_generator.py:50] [6] start generating 10000 transactions with 10% cross-shard
    ```
 
-3. Monitor the TPS using the `stats` tool.
+3. Monitor the TPS using the [`stats`](https://github.com/QuarkChain/pyquarkchain/blob/master/quarkchain/tools/stats) tool.
 
    ```bash
    $ quarkchain/tools/stats
