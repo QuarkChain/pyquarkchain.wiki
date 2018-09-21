@@ -36,11 +36,22 @@ Running loadtest on QuarkChain is simple.
    SLAVE_S2: I0920 16:38:37.237476 tx_generator.py:50] [6] start generating 10000 transactions with 10% cross-shard
    ```
 
-3. Monitor the TPS through `getStats` JSON RPC.
-_TODO: add a script to pull TPS periodically_
+3. Monitor the TPS using the `stats` tool.
 
    ```bash
-   python -c 'import jsonrpcclient; tps = jsonrpcclient.request("http://localhost:38491", "getStats")["txCount60s"] / 60; print(tps)'
+   $ quarkchain/tools/stats
+   shard_size=8,shard_server_count=4
+   timestamp,tps,pending_tx,confirmed_tx,bps,sbps
+   2018-09-20 19:07:40,70.00,584,108200,3.25,0.00
+   2018-09-20 19:07:50,133.33,0,112000,3.30,0.00
+   2018-09-20 19:08:00,133.33,0,112000,3.25,0.00
+   2018-09-20 19:08:10,133.33,0,112000,3.27,0.00
+   2018-09-20 19:08:20,133.33,0,112000,3.08,0.00
+   2018-09-20 19:08:30,133.33,0,112000,3.18,0.00
+   2018-09-20 19:08:40,75.32,0,112000,3.37,0.00
+   2018-09-20 19:08:50,20.00,0,112000,3.23,0.00
+   2018-09-20 19:09:00,0.00,0,112000,3.33,0.00
+   2018-09-20 19:09:10,0.00,0,112000,3.35,0.00
    ```
 
 ## Code Pointers
