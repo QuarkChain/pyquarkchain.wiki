@@ -1,4 +1,9 @@
 
-# Content
-* [Development setup](https://github.com/QuarkChain/pyquarkchain#development-setup)
+## Loadtest
 * [[Instructions for loadtest|Loadtest]]
+
+## Design
+* [[Address, Shard Id, Branch]]
+* [[Transaction Format]]
+* [[Smart Contract]]
+* [[Id vs. Hash]]
