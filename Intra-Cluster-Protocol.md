@@ -3,7 +3,7 @@ As a cluster consists of multiple processes - master owning the root chain, slav
 ### Adding Shard Block
 Each step starts after the previous one completes (i.e. all the RPCs returned).
 1. The shard validates the block, updating the local shard chain, EVM state, and put the block in db.
-2. The shard broadcasts the block (header hash, [xshard tx]) to all the other shards in parallel.
+2. The shard broadcasts the block (header hash, [xshard tx]) to all its [neighbor]() shards in parallel.
 3. The shard sends the block header to root chain and the root chain will persist the header in its db.
 
 This process guarantees that if the root chain has a shard block then this exact shard block must have been known to all the shards reaching a consistent cluster state - all the processes in the cluster have this shard block. This guarantee is required for adding root block (as described below) to succeed.
