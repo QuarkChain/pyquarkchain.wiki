@@ -9,3 +9,4 @@
 * [[Smart Contract]]
 * [[Id vs. Hash]]
 * [[Cluster]]
+* [[Cross Shard Transaction]]
