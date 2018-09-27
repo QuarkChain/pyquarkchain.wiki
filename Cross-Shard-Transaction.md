@@ -1,0 +1,1 @@
+A cross-shard transaction is a native token (QKC) transfer transaction with `fromFullShardId` and `toFullShardId` resolving to different shards moving native tokens from one shard to another. The cross-shard transaction must be issued directly from the user. Smart contract has no capability to make such cross-shard transaction or invoke smart contract on a different shard.
