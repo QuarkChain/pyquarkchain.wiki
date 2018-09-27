@@ -12,7 +12,20 @@ This process guarantees that if the root chain has a shard block then this exact
 Each step starts after the previous one completes (i.e. all the RPCs returned).
 1. If the root block contains shard blocks that are unknown to the root chain, it will ask shards to download and add those missing shard blocks from peer cluster.
 2. The root chain validates the block, updating the local root chain, and put the block in db.
-3. The root chain broadcast the root block to all the shards.
+3. The root chain broadcast the root block to all the shards making the `CrossShardTransactionDeposit`s available for the destination shard to confirm.
+
+### Cluster Initialization
+It takes the following steps to initialize a cluster. All the connections are bidirectional.
+1. Start master and slave servers (implemented in `cluster.py`)
+
+*Master server handles the rest in `MasterServer.__init_cluster()`*
+
+2. Master initiates connections to all the slave servers following `ClusterConfig.SLAVE_LIST`
+3. Master directs slaves to connect to each other
+
+*All the servers are connected with each other after the above steps*
+
+4. Recover cluster state as described below
 
 ### Recovering Cluster State
 Recovery means reconstructing the necessary in-memory data structure from db to allow the cluster to function. 
