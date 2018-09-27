@@ -1,0 +1,21 @@
+As a cluster consists of multiple processes - master owning the root chain, slaves each owning one or more shard chains, it requires multiple RPCs among them to reach a consistent cluster state when adding new blocks into the cluster. The order of RPCs is also important to allow a consistent cluster state to be recovered no matter when the cluster is stopped and restarted.
+
+### Adding Shard Block
+Each step starts after the previous one completes (i.e. all the RPCs returned).
+1. The shard validates the block, updating the local shard chain, EVM state, and put the block in db.
+2. The shard broadcasts the block (header hash, [xshard tx]) to all the other shards in parallel.
+3. The shard sends the block header to root chain and the root chain will persist the header in its db.
+
+This process guarantees that if the root chain has a shard block then this exact shard block must have been known to all the shards reaching a consistent cluster state - all the processes in the cluster have this shard block. This guarantee is required for adding root block (as described below) to succeed.
+
+### Adding Root Block
+Each step starts after the previous one completes (i.e. all the RPCs returned).
+1. If the root block contains shard blocks that are unknown to the root chain, it will ask shards to download and add those missing shard blocks from peer cluster.
+2. The root chain validates the block, updating the local root chain, and put the block in db.
+3. The root chain broadcast the root block to all the shards.
+
+### Recovering Cluster State
+Recovery means reconstructing the necessary in-memory data structure from db to allow the cluster to function. 
+1. The root chain first recovers the head of the root chain from db and then recovers the root chain from the head following the prev hash pointer. Only recent blocks are loaded into memory.
+2. The root chain broadcast the recovered head to all the shards.
+3. Each shard takes the latest shard block from the root head as the new shard head. Then it recovers the shard chain from the new head following the prev hash pointer. Only recent blocks are loaded into memory.
