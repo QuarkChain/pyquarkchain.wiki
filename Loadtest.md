@@ -13,7 +13,7 @@ Running loadtest on QuarkChain is simple.
    **curl**
 
    ```bash
-   curl -X POST --data ‘{“jsonrpc”:“2.0",“method”:“createTransactions”,“params”:{“numTxPerShard”:10000, “xShardPercent”:10},“id”:0}’ http://localhost:38491
+   curl -X POST --data '{"jsonrpc":"2.0","method":"createTransactions","params":{"numTxPerShard":10000, "xShardPercent":10},"id":0}' http://localhost:38491
    ```
 
    **python**
@@ -36,10 +36,11 @@ Running loadtest on QuarkChain is simple.
    SLAVE_S2: I0920 16:38:37.237476 tx_generator.py:50] [6] start generating 10000 transactions with 10% cross-shard
    ```
 
-3. Monitor the TPS using the [`stats`](https://github.com/QuarkChain/pyquarkchain/blob/master/quarkchain/tools/stats) tool.
+3. At your virtual environment, monitor the TPS using the [`stats`](https://github.com/QuarkChain/pyquarkchain/blob/master/quarkchain/tools/stats) tool.
 
    ```bash
-   $ quarkchain/tools/stats --ip=localhost
+   source ~/virtualenv/qc/bin/activate
+   quarkchain/tools/stats --ip=localhost
    ----------------------------------------------------------------------------------------------------
                                          QuarkChain Cluster Stats                                      
    ----------------------------------------------------------------------------------------------------
