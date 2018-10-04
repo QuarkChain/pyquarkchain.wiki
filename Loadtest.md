@@ -80,6 +80,7 @@ Command line flags are defined in [`cluster_config.py`](https://github.com/Quark
 
 - `--num_shards` (default 8) defines the number of shards in the cluster (must be power of 2)
 - `--num_slaves` (default 4) defines the number of slave servers in the cluster. Each slave server can serve one or more shards. Since each slave server is an independent process, you may want to make this equal to `--num_shards` to utilize as many CPU cores as possible.
-- `--minor_block_interval_sec` (default 10) defines the target block interval on each shard
+- `--root_block_interval_sec` (default 10) defines the target block interval of root chain
+- `--minor_block_interval_sec` (default 3) defines the target block interval on each shard
 - `--mine` enables mining as soon as the cluster starts. Mining can also be toggled at runtime through `setMining` JSON RPC.
 - `--clean` clears any existing data to start a fresh cluster from genesis
