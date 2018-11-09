@@ -34,6 +34,6 @@ See the sidebar for more pages and posts.
 1. Bitcoin Whitepaper: http://bitcoin.org/bitcoin.pdf
 2. Ethereum Wiki: https://github.com/ethereum/wiki/wiki/White-Paper
 3. Smart Contracts: https://en.bitcoin.it/wiki/Contracts
-4. World with Blockchain at 2068 https://medium.com/quarkchain-official/world-with-blockchain-at-2068-797c4295858a
-5. Bitcoin and Cryptocurrency Technologies http://bitcoinbook.cs.princeton.edu/
+4. World with Blockchain at 2068: https://medium.com/quarkchain-official/world-with-blockchain-at-2068-797c4295858a
+5. Bitcoin and Cryptocurrency Technologies: http://bitcoinbook.cs.princeton.edu/
 
