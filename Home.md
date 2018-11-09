@@ -1,12 +1,19 @@
 ![QuarkChain](https://s2.coinmarketcap.com/static/img/coins/128x128/2840.png)
 # QuarkChain: A High-Capacity Peer-to-Peer Transactional System
 
-Welcome to QuarkChain wiki! See the sidebar for more pages and posts.
+Welcome to QuarkChain wiki! 
 
-## Loadtest
-* [Development Setup](https://github.com/QuarkChain/pyquarkchain#development-setup)
-* [Run Clusters](https://github.com/QuarkChain/pyquarkchain#run-cluster)
-* [[Instructions for loadtest|Loadtest]]
+QuarkChain is a sharded blockchain protocol that employs a two-layer architecture - one extensible sharding layer consisting of multiple shard chains processing transactions and one root chain layer securing the network and coordinating cross-shard transactions among shard chains. The capacity of the network scales linearly as the number of shard chains increase while the root chain is always providing strong security guarantee regardless of the number of shards. QuarkChain testnet consistently hit [10,000+ TPS](https://youtu.be/dUldrq3zKwE?t=8m28s) with 256 shards run by 50 clusters consisting of 6450 servers with each loadtest submitting 3,000,000 transactions to the network.
+
+See the sidebar for more pages and posts.
+
+## QuarkChain Explained
+* [QuarkChain Explained, Part 1: Brief Introduction of Blockchain Scalability and QuarkChain](https://medium.com/quarkchain-official/quarkchain-explained-part-1-brief-introduction-of-blockchain-scalability-and-quarkchain-df3f515e3a3e)
+* [QuarkChain Explained, Part 2: Sharding — Brief Introduction and Challenges in Blockchain](https://medium.com/quarkchain-official/quarkchain-explained-part-2-sharding-brief-introduction-and-challenges-in-blockchain-fd5b2dc09d1b)
+* [QuarkChain Explained, Part 3: Sharding in QuarkChain — State Partitioning](https://medium.com/quarkchain-official/quarkchain-explained-part-3-sharding-in-quarkchain-state-partitioning-bce9fdc86fcb)
+* [QuarkChain Explained, Part 4: Sharding in QuarkChain: Consensus](https://medium.com/quarkchain-official/quarkchain-explained-part-4-sharding-in-quarkchain-consensus-8032704319bd)
+* [Order-Statistics-Based Hash Algorithm](https://medium.com/quarkchain-official/order-statistics-based-hash-algorithm-e40f108563c4)
+* [Supporting Multi-Native-Tokens in a Single Blockchain](https://medium.com/quarkchain-official/supporting-multi-native-tokens-in-a-single-blockchain-686fc65f5931)
 
 ## Design
 * [[Address, Shard Id, Branch]]
@@ -15,3 +22,18 @@ Welcome to QuarkChain wiki! See the sidebar for more pages and posts.
 * [[Id vs. Hash]]
 * [[Cluster]]
 * [[Cross Shard Transaction]]
+
+## Loadtest
+* [Development Setup](https://github.com/QuarkChain/pyquarkchain#development-setup)
+* [Run Clusters](https://github.com/QuarkChain/pyquarkchain#run-cluster)
+* [[Instructions for loadtest|Loadtest]]
+* [TPS Competition Final Leaderboard](https://medium.com/quarkchain-official/tps-competition-final-leaderboard-de6a8a8700a8)
+
+
+## Further Reading
+1. Bitcoin Whitepaper: http://bitcoin.org/bitcoin.pdf
+2. Ethereum Wiki: https://github.com/ethereum/wiki/wiki/White-Paper
+3. Smart Contracts: https://en.bitcoin.it/wiki/Contracts
+4. World with Blockchain at 2068 https://medium.com/quarkchain-official/world-with-blockchain-at-2068-797c4295858a
+5. Bitcoin and Cryptocurrency Technologies http://bitcoinbook.cs.princeton.edu/
+
