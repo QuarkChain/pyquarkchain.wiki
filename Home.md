@@ -22,6 +22,7 @@ See the sidebar for more pages and posts.
 * [[Id vs. Hash]]
 * [[Cluster]]
 * [[Cross Shard Transaction]]
+* [[Networking]]
 
 ## Loadtest
 * [Development Setup](https://github.com/QuarkChain/pyquarkchain#development-setup)
