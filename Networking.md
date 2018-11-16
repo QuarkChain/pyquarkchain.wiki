@@ -42,6 +42,9 @@ If you are on a private network (eg running QuarkChain cluster from a laptop whi
 NOTE if you run QuarkChain on AWS, you don't need this, because AWS assigns public IP to its instances. However you do need to allow traffic to the port in security group settings, and both TCP and UDP need to be open
 
 ### --privkey
-This is the private key for identifying nodes in the discovery protocol and for encrypting communications between peers. The best practice is to generate one and keep it at a safe place.
+This is the private key for identifying nodes in the discovery protocol and for encrypting communications between peers. The best practice is to generate one and keep it at a safe place. Run the following command to generate one:
+```
+python quarkchain/tools/newkey.py
+```
 
 If you leave this empty, a random privkey will be generated, but will be different each time your node is rebooted, and other nodes will think that you are a new node that just joined the network.
