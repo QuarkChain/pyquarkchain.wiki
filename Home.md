@@ -29,7 +29,7 @@ See the sidebar for more pages and posts.
 * [[Private Network Setting, Port Forwarding]]
 * [Run Clusters](https://github.com/QuarkChain/pyquarkchain#run-cluster)
 * [[Demo Implementation of CPU Mining]]
-* [[Setting up a QKC Miner in 5 Minutes with AWS]]
+
 
 ## Loadtest
 * [Development Setup](https://github.com/QuarkChain/pyquarkchain#development-setup)
