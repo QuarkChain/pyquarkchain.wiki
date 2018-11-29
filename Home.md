@@ -22,7 +22,14 @@ See the sidebar for more pages and posts.
 * [[Id vs. Hash]]
 * [[Cluster]]
 * [[Cross Shard Transaction]]
-* [[Networking]]
+
+## QuarkChain Mining
+* [[Introducation of Mining Algorithms]]
+* [Development Setup](https://github.com/QuarkChain/pyquarkchain#development-setup)
+* [[Private Network Setting, Port Forwarding]]
+* [Run Clusters](https://github.com/QuarkChain/pyquarkchain#run-cluster)
+* [[Demo Implementation of CPU Mining]]
+* [[Setting up a QKC Miner in 5 Minutes with AWS]]
 
 ## Loadtest
 * [Development Setup](https://github.com/QuarkChain/pyquarkchain#development-setup)
@@ -35,6 +42,7 @@ See the sidebar for more pages and posts.
 1. Bitcoin Whitepaper: http://bitcoin.org/bitcoin.pdf
 2. Ethereum Wiki: https://github.com/ethereum/wiki/wiki/White-Paper
 3. Smart Contracts: https://en.bitcoin.it/wiki/Contracts
-4. World with Blockchain at 2068: https://medium.com/quarkchain-official/world-with-blockchain-at-2068-797c4295858a
-5. Bitcoin and Cryptocurrency Technologies: http://bitcoinbook.cs.princeton.edu/
+4. World with Blockchain at 2068 https://medium.com/quarkchain-official/world-with-blockchain-at-2068-797c4295858a
+5. Bitcoin and Cryptocurrency Technologies http://bitcoinbook.cs.princeton.edu/
 
+You need to set the port forwarding to enable our new p2p mode, which allows traffic to the port in security group settings. 
