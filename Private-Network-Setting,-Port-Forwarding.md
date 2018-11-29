@@ -18,4 +18,4 @@ Both TCP and UDP for port 39291 need to be open. Here is an example of port forw
 
 NOTE if you run QuarkChain on AWS, you don't need this, because AWS assigns public IP to its instances. 
 
-Read https://github.com/QuarkChain/pyquarkchain/wiki/Networking#commandline-flags-explained for details on the command line flags.
+Read https://github.com/QuarkChain/pyquarkchain/wiki/Networking#commandline-flags-explained for details on the command line flags of networking.
