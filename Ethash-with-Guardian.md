@@ -1,8 +1,8 @@
 # Proof of Guardian
 
-Since the hash power of testnet is limited, we will launch the guardian program in order to ensure that there are enough hash powers in the root chain to ensure the security. We will provide a list of guardians’ public keys.  The guardians will sign their generated root blocks, which enjoy the difficulty reduced by 1000 times. However, guardians volunteer to protect the testnet, which do not have any mining rewards.
+Since the hash power of testnet is limited, we will leverage a protection mechanism called *guardian* to ensure that there are enough hash power in the root chain to protect the network. We will provide a guardian public key as part of the consensus, and the guardians will sign their generated root blocks using the private key, such that the difficulty effectively drops to 1/1000 of the original. However, guardians volunteer to protect the testnet, so they won't have any rewards for mining.
 
-The Guardian program specifically designs for the root chain, and the mining difficulty for each shard chain is completely determined by the hash power.
+The *guardian* mechanism specifically designs for the root chain, and the mining difficulty for each shard chain is completely determined by the hash power.
 
 
 # Guardian public key for testnet 2.0: 
