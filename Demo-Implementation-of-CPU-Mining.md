@@ -12,7 +12,7 @@ Command line flags are defined in [`external_miner.py`](https://github.com/Quark
 
 - `--shard` defines specify shards to mine. Use R to indicate root chain and 0 ~ 7 to indicate sharded chain id. More specifically, shards 0 ~ 3 are Ethash, 4 ~ 5 are Double Sha256, and 6 ~7 are Qkchash.  Since each worker thread is an independent process, you may want to make the number of specified shards equal to the number of worker threads.
 
-- `--config` defines the path to config JSON file, same as the config running cluster
+- `--config` defines the path to config JSON file, same as the config running cluster. We provide an example config JSON in the repo (testnet/2/cluster_config_template.json).
 
 You can select one shard or multiple shards to mine according to your machines. One example command line of two worker threads working with shard 0 and 1 is,
 
