@@ -4,7 +4,7 @@ First, you'll need to set up the configuration of your network, which all nodes 
 
 To set up mining, **you need to open the config and specify your own coinbase address in each shard (under `QUARKCHAIN.SHARD_LIST[].COINBASE_ADDRESS`) or the root chain (under `QUARKCHAIN.ROOT.COINBASE_ADDRESS`)**. Also note the coinbase address in each shard should match the shard ID - an easy way to configure would be setting "00000000" as the last 8 characters of the coinbase address for the first shard, "00000001" for the second and so on. You can flexibly choose to mine on root chain with higher hash rate requirements or on shards according to your machines. We'd recommend changing the coinbase address for all shards.
 
-Following is a snippet of the config for a shard.
+Following is a snippet of the config for a single shard.
 
 ```bash
 ...
@@ -28,7 +28,6 @@ Following is a snippet of the config for a shard.
                     "ALLOC": {}
                 },
                 "COINBASE_ADDRESS":  "000000000000000000000000000000000000000000000001", 
-                 
                 "COINBASE_AMOUNT": 5,
                 "GAS_LIMIT_EMA_DENOMINATOR": 1024,
                 "GAS_LIMIT_ADJUSTMENT_FACTOR": 1024,
