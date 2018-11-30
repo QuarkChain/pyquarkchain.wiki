@@ -27,9 +27,9 @@ See the sidebar for more pages and posts.
 * [[Introducation of Mining Algorithms]]
 * [Development Setup](https://github.com/QuarkChain/pyquarkchain#development-setup)
 * [[Private Network Setting, Port Forwarding]]
-* [Run Clusters](https://github.com/QuarkChain/pyquarkchain#run-cluster)
+* [[Run a Private Cluster on the QuarkChain Testnet 2.0]]
 * [[Demo Implementation of CPU Mining]]
-
+* [[Setting up a QKC Miner in 5 Minutes with AWS]]
 
 ## Loadtest
 * [Development Setup](https://github.com/QuarkChain/pyquarkchain#development-setup)
