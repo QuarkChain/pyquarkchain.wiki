@@ -1,8 +1,8 @@
 # Define the Private Mining State
 
-First, you'll need to create the mining state of your networks, which all nodes need to be aware of and agree upon. This is consists of a small set up JSON file.  We provide an example file (cluster_config_template.json).
+First, you'll need to set up the configuration of your networks, which all nodes need to be aware of and agree upon. We provide an example config JSON in the repo (`testnet/2/cluster_config_template.json`). **Note that many parameters in the config are part the consensus, please be very cautious when changing them.** For example, `COINBASE_AMOUNT` is one such parameters, changing it to another value effectively creates a fork in the network.
 
-You need to open it and specify your own coinbase address in each shard. You can flexibly choose to mine on root chain with higher hash rate requirements or on shards according to your machines. We'd recommend changing the coinbase address for all shards.
+To set up mining, **you need to open the config and specify your own coinbase address in each shard (under `QUARKCHAIN.SHARD_LIST[].COINBASE_ADDRESS`) or the root chain (under `QUARKCHAIN.ROOT.COINBASE_ADDRESS`)**. Also note the coinbase address in each shard should match the shard ID - an easy way to configure would be setting "00000000" as the last 8 characters of the coinbase address for the first shard, "00000001" for the second and so on. You can flexibly choose to mine on root chain with higher hash rate requirements or on shards according to your machines. We'd recommend changing the coinbase address for all shards.
 
 ```bash
 {
