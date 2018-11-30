@@ -4,7 +4,10 @@ First, you'll need to set up the configuration of your network, which all nodes 
 
 To set up mining, **you need to open the config and specify your own coinbase address in each shard (under `QUARKCHAIN.SHARD_LIST[].COINBASE_ADDRESS`) or the root chain (under `QUARKCHAIN.ROOT.COINBASE_ADDRESS`)**. Also note the coinbase address in each shard should match the shard ID - an easy way to configure would be setting "00000000" as the last 8 characters of the coinbase address for the first shard, "00000001" for the second and so on. You can flexibly choose to mine on root chain with higher hash rate requirements or on shards according to your machines. We'd recommend changing the coinbase address for all shards.
 
+Following is a snippet of the config for a shard.
+
 ```bash
+...
 {
                 "CONSENSUS_TYPE": "POW_ETHASH",
                 "CONSENSUS_CONFIG": {
@@ -34,9 +37,10 @@ To set up mining, **you need to open the config and specify your own coinbase ad
                 "GAS_LIMIT_USAGE_ADJUSTMENT_NUMERATOR": 3,
                 "GAS_LIMIT_USAGE_ADJUSTMENT_DENOMINATOR": 2
             },
+...
 ```
 
-NOTE the coinbase address is your Quarkchain wallet address. If you do not have one, please create one from our online testnet wallet https://testnet.quarkchain.io/wallet. 
+Note the coinbase address is your Quarkchain wallet address (20-byte recipient + 4-byte shard key). If you do not have one, please create one from our online testnet wallet https://testnet.quarkchain.io/wallet. 
 
 ## Testnet 2.0 mining configuration
 |Chains |Hash Algorithm |Target Block Time|
