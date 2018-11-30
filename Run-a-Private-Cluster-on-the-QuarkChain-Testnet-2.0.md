@@ -39,11 +39,12 @@ You need to open it and specify your own coinbase address in each shard. You can
 NOTE the coinbase address is your Quarkchain wallet address. If you do not have one, please create one from our online testnet wallet https://testnet.quarkchain.io/wallet. 
 
 ## Testnet 2.0 mining configuration
-| Root Chain     | [[Ethash with Guardian]] |
-| ---      | ---       |
-| 4 shards       | Ethash               |
-| 2 shards       | Double Sha256        |
-| 2 shards       | Qkchash              |
+|Chains |Hash Algorithm |Target Block Time|
+| ---      | ---       | --- |
+| Root Chain     | [[Ethash with Guardian]] | 60 seconds |
+| 4 shards       | Ethash               | 10 seconds |
+| 2 shards       | Double Sha256        | 10 seconds |
+| 2 shards       | Qkchash              | 10 seconds |
 
 where shard id 0 ~ 3 are Ethash, shard id 4 ~ 5 are Double Sha256, and shard id 6 ~7 are Qkchash. 
 
