@@ -65,6 +65,9 @@ Here we provide detailed instructions for running a cluster and starting the min
 
 ```bash
 $ docker pull ninjaahhh/pyquarkchain:testnet2
+
+# recommend using some window management tool to start
+# different programs, for example `screen` or `tmux`.
 $ docker run -it -p 38291:38291 -p 38391:38391 -p 38491:38491 -p 38291:38291/udp ninjaahhh/pyquarkchain:testnet2
 
 # INSIDE the container
@@ -72,14 +75,14 @@ $ docker run -it -p 38291:38291 -p 38391:38391 -p 38491:38491 -p 38291:38291/udp
 # refer to the beginning of this doc if unclear
 /code/pyquarkchain# vim testnet/2/cluster_config_template.json
  
-# start the cluster. recommend using some window management tool to start
-# different programs, for example `screen`
+# start the cluster
 /code/pyquarkchain# pypy3 quarkchain/cluster/cluster.py --cluster_config /code/pyquarkchain/testnet/2/cluster_config_template.json
 
-# start mining in another screen
-# this is only a sample mining program. feel free to change 
+# to start mining in another screen (outside of container)
+# note this is only a sample mining program. feel free to change 
 # `external_miner_manager.sh` and `external_miner.py`
 # for example, to disable debug print, should change `Miner.mine_loop` constructor
 # arg in `external_miner.py`
-/code/pyquarkchain# quarkchain/tools/external_miner_manager.sh -c /code/pyquarkchain/testnet/2/cluster_config_template.json -p 9 -t 1
+$ docker ps  # find container ID
+$ docker exec -it <container ID> quarkchain/tools/external_miner_manager.sh -c /code/pyquarkchain/testnet/2/cluster_config_template.json -p 9 -t 1 -h localhost
 ```
