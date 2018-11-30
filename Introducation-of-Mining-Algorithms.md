@@ -54,12 +54,12 @@ Cluster: According to the real-time online mining node
 
 The corresponding mining algorithm is as follows:
 
-
-| Root Chain     | [[Ethash with Guardian]] |
+| Chain | Hash Algorithm | Target Block Time|
 | ---      | ---       |
-| 4 shards       | Ethash               |
-| 2 shards       | Double Sha256        |
-| 2 shards       | Qkchash              |
+| Root Chain     | [[Ethash with Guardian]] | 60 seconds |
+| 4 shards       | Ethash               | 10 seconds |
+| 2 shards       | Double Sha256        | 10 seconds |
+| 2 shards       | Qkchash              | 10 seconds |
 
 We provide cluster software and the demo implementation of CPU mining to the public. Miners are able to arbitrarily select one shard or multiple shards to mine according to the mining difficulty and rewards of different shards. GPU / ASIC mining is allowed if the public manages to get it working with the current testnet. With the upgrade of our testnet, we will further provide the corresponding GPU / ASIC software.
 
