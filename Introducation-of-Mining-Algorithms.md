@@ -55,7 +55,7 @@ Cluster: According to the real-time online mining node
 The corresponding mining algorithm is as follows:
 
 | Chain | Hash Algorithm | Target Block Time|
-| ---      | ---       |
+| ---      | ---       | --- |
 | Root Chain     | [[Ethash with Guardian]] | 60 seconds |
 | 4 shards       | Ethash               | 10 seconds |
 | 2 shards       | Double Sha256        | 10 seconds |
