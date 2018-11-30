@@ -2,7 +2,7 @@ You need to set the port forwarding to enable our new p2p mode, which allows tra
 
 ### Port Forwarding
 There are two ways to setup port forwarding. You can either choose the UPnP mode or setup port forwarding manually.
-If you are on a private network (eg running QuarkChain cluster from a laptop which connects to a router and then internet), you can:
+If you are on a private network (e.g. running QuarkChain cluster from a laptop which connects to a router and then internet), you can:
 
 1. Turns on UPnP module which automatically searches for a router that supports UPnP and set up appropriate port forwarding using UPnP protocol
 run with --upnp to set up the port forwarding automatically, but there are chances that your router does not support UPnP
