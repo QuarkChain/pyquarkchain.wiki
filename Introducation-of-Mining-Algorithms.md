@@ -23,7 +23,7 @@ In order to fully verify QuarkChain testnet 2.0, we adopt three different types 
 
 ### Ethash
 
-[Ethash](https://github.com/ethereum/wiki/wiki/Ethash) is the PoW mining algorithm for Ethereum.  It is the latest version of earlier Dagger-Hashimoto. Ethash is memory intensive, which make it requires large amounts of memory space in the process of mining. The efficiency of mining is basically independent of the CPU, but directly related to memory size and bandwidth. Therefore, by design, building Ethash ASIC is relatively difficult. Currently, the Ethash mining is dominantly conducted on the GPU machines.
+[Ethash](https://github.com/ethereum/wiki/wiki/Ethash) is the PoW mining algorithm for Ethereum.  It is the latest version of earlier Dagger-Hashimoto. Ethash is memory intensive, which makes it require large amounts of memory space in the process of mining. The efficiency of mining is basically independent of the CPU, but directly related to memory size and bandwidth. Therefore, by design, building Ethash ASIC is relatively difficult. Currently, the Ethash mining is dominantly conducted on the GPU machines.
 
 
 
