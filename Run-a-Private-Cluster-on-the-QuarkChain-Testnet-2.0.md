@@ -62,3 +62,21 @@ pypy3 quarkchain/cluster/cluster.py --cluster_config /path/to/cluster_config_tem
 # Quick Start: Use Docker Image to Start a Cluster and Mining
 
 Here we provide detailed instructions for running a cluster and starting the mining process using a pre-built docker image. If you are interested in building everything from scratch, please refer to this [Dockerfile](https://github.com/QuarkChain/pyquarkchain/blob/master/testnet/2/Dockerfile) for more details.
+
+```bash
+$ docker pull ninjaahhh/pyquarkchain:testnet2
+$ docker run -it -p 38291:38291 -p 38391:38391 -p 38491:38491 -p 38291:38291/udp ninjaahhh/pyquarkchain:testnet2
+
+# INSIDE the container
+# IMPORTANT: update coinbase address for mining
+# refer to the beginning of this doc if unclear
+/code/pyquarkchain# vim testnet/2/cluster_config_template.json
+ 
+# start the cluster. recommend using some window management tool to start
+# different programs, for example `screen`
+/code/pyquarkchain# pypy3 quarkchain/cluster/cluster.py --cluster_config /code/pyquarkchain/testnet/2/cluster_config_template.json
+
+# start mining in another screen
+# this is only a sample mining program. feel free to change
+/code/pyquarkchain# quarkchain/tools/external_miner_manager.sh -c /code/pyquarkchain/testnet/2/cluster_config_template.json -p 9 -t 1
+```
