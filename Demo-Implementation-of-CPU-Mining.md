@@ -1,7 +1,7 @@
 We provide the demo implementation of CPU mining software to the public. Start mining with the following command.
 
 ```bash
-pypy3 quarkchain/tools/external_miner.py --worker $NUMBERS_OF_WORKDER --shard $SHARD_ID --host localhost --config configuration.json
+pypy3 quarkchain/tools/external_miner.py --worker $NUMBERS_OF_WORKDER --shard $SHARD_ID --host localhost --config cluster_config_template.json
 ```
 
 **Command Line Flags**
@@ -17,7 +17,7 @@ Command line flags are defined in [`external_miner.py`](https://github.com/Quark
 You can select one shard or multiple shards to mine according to your machines. One example command line of two worker threads working with shard 0 and 1 is,
 
 ```bash
-pypy3 quarkchain/tools/external_miner.py --worker 2 --shard 0 1 --host localhost --config configuration.json
+pypy3 quarkchain/tools/external_miner.py --worker 2 --shard 0 1 --host localhost --config cluster_config_template.json
 ```
 
 **Qkchash**
