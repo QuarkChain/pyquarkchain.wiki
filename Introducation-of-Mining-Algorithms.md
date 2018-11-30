@@ -3,7 +3,7 @@
 ## What is mining？
 
 
-Mining is the process of generating the new blocks, in which the records of current transactions are added to the record of past transactions. Miners use software that accesses their mining process to participate in the maintenance of the network. In return, they can obtain a certain amount of QKC per block, which is called coinbase reward. Like most blockchain technologies, QuarkChain employees the most widely used Proof of Work (PoW) consensus to ensure the security. 
+Mining is the process of generating the new blocks, in which the records of current transactions are added to the record of past transactions. Miners use software that accesses their mining process to participate in the maintenance of the Blockchain. In return, they can obtain a certain amount of QKC per block, which is called coinbase reward. Like most blockchain technologies, QuarkChain employees the most widely used Proof of Work (PoW) consensus to ensure the security. 
 
 An encrypted proof of work is a costly and time-consuming process which is difficult to solve due to compute-intensity or memory intensity but easy for others to verify. For a block to be valid it must satisfy certain requirements and hash to a value less than the current target. This means each block indicates that work has been done generating it. Changing a block requires regenerating all successors and redoing the work they contain, which protects the blockchain from tampering.
 
