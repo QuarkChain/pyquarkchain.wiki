@@ -1,4 +1,4 @@
-# Defining the Private Mining State
+# Define the Private Mining State
 
 First, you'll need to create the mining state of your networks, which all nodes need to be aware of and agree upon. This is consists of a small set up JSON file.  We provide an example file (cluster_config_template.json).
 
