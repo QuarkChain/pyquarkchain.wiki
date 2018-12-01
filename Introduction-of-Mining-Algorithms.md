@@ -62,6 +62,8 @@ The corresponding mining algorithm is as follows:
 | 2 shards       | Double Sha256        | 10 seconds |
 | 2 shards       | Qkchash              | 10 seconds |
 
-We provide cluster software and the demo implementation of CPU mining to the public. Miners are able to arbitrarily select one shard or multiple shards to mine according to the mining difficulty and rewards of different shards. GPU / ASIC mining is allowed if the public manages to get it working with the current testnet. With the upgrade of our testnet, we will further provide the corresponding GPU / ASIC software.
+(Read more about Ethash with Guardian: https://github.com/QuarkChain/pyquarkchain/wiki/Ethash-with-Guardian)
 
-QuarkChain's two-layered blockchain structure, new P2P mode, and Boson consensus will be fully tested and verified in the QuarkChain testnet 2.0.
+We will provide cluster software and the demo implementation of CPU mining to the public. Miners are able to arbitrarily select one shard or multiple shards to mine according to the mining difficulty and rewards of different shards. GPU / ASIC mining is allowed if the public manages to get it working with the current testnet. With the upgrade of our testnet, we will further provide the corresponding GPU / ASIC software.
+QuarkChain's two-layered blockchain structure, new P2P mode, and Boson consensus algorithm are expected tobe fully tested and verified in the QuarkChain testnet 2.0.
+
