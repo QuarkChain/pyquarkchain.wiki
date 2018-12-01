@@ -85,4 +85,7 @@ $ docker run -it -p 38291:38291 -p 38391:38391 -p 38491:38491 -p 38291:38291/udp
 # arg in `external_miner.py`
 $ docker ps  # find container ID
 $ docker exec -it <container ID> quarkchain/tools/external_miner_manager.sh -c /code/pyquarkchain/testnet/2/cluster_config_template.json -p 9 -t 1 -h localhost
+
+# Or, you can specify the shard ID which you want to mine, the command should be:
+$ docker exec -it <container ID> pypy3 quarkchain/tools/external_miner.py --config /code/pyquarkchain/testnet/2/cluster_config_template.json --worker 1 --shard <shard ID>
 ```
