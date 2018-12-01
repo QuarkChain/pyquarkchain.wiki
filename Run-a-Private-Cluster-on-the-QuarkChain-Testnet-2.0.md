@@ -1,3 +1,5 @@
+The use of Testnet 2.0 is subject to our terms and conditions available at: https://quarkchain.io/testnet-2-0-terms-and-conditions/
+
 # Configure the Network
 
 First, you'll need to set up the configuration of your network, which all nodes need to be aware of and agree upon. We provide an example config JSON in the repo (`testnet/2/cluster_config_template.json`). **Note that many parameters in the config are part the consensus, please be very cautious when changing them.** For example, `COINBASE_AMOUNT` is one such parameter, changing it to another value effectively creates a fork in the network.
