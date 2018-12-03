@@ -81,7 +81,8 @@ $ docker run -it -p 38291:38291 -p 38391:38391 -p 38491:38491 -p 38291:38291/udp
 # INSIDE the container
 # IMPORTANT: update coinbase address for mining
 # refer to [the beginning of this doc](https://github.com/QuarkChain/pyquarkchain/wiki/Run-a-Private-Cluster-on-the-QuarkChain-Testnet-2.0#configure-the-network) if unclear
-/code/pyquarkchain# vim testnet/2/cluster_config_template.json
+# Use the following command or directly modify `testnet/2/cluster_config_template.json`
+/code/pyquarkchain# pypy3 quarkchain/tools/miner_address.py
  
 # start the cluster
 /code/pyquarkchain# pypy3 quarkchain/cluster/cluster.py --cluster_config /code/pyquarkchain/testnet/2/cluster_config_template.json
