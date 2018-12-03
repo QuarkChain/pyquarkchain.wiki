@@ -1,7 +1,7 @@
 ## Network ID 21
 ```
 $ python ../testnet/block_owners.py --db=data/master.db --root_height=960
-Counting shard blocks from root block height 960
+Counting shard blocks from root block 960 e7febb0d064e282727f747f3327d08828fe5f46956e75cb03fa5abc024f1ade5
 
 ETHASH has 31330 blocks
 314b2cd22c6d26618ce051a58c65af1253aecbb8 13672 43.64%
