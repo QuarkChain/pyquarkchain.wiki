@@ -4,7 +4,7 @@
 
 ## Monitor chain height
 ```
-qkc@mac:~/projects/pyquarkchain/quarkchain/tools$ ./stats -i 2 --ip localhost
+/code/pyquarkchain/quarkchain/tools#$ pypy3 stats -i 2 --ip localhost
 QuarkChain Cluster Stats
 
 CPU:                8
@@ -24,7 +24,7 @@ Timestamp             Syncing    ROOT SHARDS
 
 ## Monitor account balance
 ```
-qkc@mac:~/projects/pyquarkchain/quarkchain/tools$ ./stats -i 5 -a 0xb16A444c9A0D68F5E9f60e1004091B9F0cda34A9B10d0E9F --ip 54.203.168.137
+/code/pyquarkchain/quarkchain/tools# pypy3 stats -i 5 -a 0xb16A444c9A0D68F5E9f60e1004091B9F0cda34A9B10d0E9F --ip localhost
 QuarkChain Cluster Stats
 
 CPU:                8
@@ -45,7 +45,7 @@ Timestamp                         Total    Shards
 
 ## Help message
 ```
-qkc@mac:~/projects/pyquarkchain/quarkchain/tools$ ./stats --help
+/code/pyquarkchain/quarkchain/tools# pypy3 stats --help
 usage: stats [-h] [--ip IP] [-v] [-i INTERVAL] [-a ADDRESS]
 
 optional arguments:
