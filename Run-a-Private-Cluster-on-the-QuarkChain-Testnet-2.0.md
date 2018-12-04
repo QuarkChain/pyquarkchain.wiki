@@ -1,6 +1,6 @@
 The use of Testnet 2.0 is subject to our terms and conditions available at: https://quarkchain.io/testnet-2-0-terms-and-conditions/
 
-# Quick Start: Use Docker Image to Start a Cluster and Mining
+# Quick Start - Use Docker Image to Start a Cluster and Mining
 
 Here we provide detailed instructions for running a cluster and starting the mining process using a pre-built docker image. If you are interested in building everything from scratch, please refer to this [Dockerfile](https://github.com/QuarkChain/pyquarkchain/blob/master/testnet/2/Dockerfile) for more details.
 
@@ -33,7 +33,8 @@ $ docker exec -it <container ID> quarkchain/tools/external_miner_manager.sh -c /
 $ docker exec -it <container ID> pypy3 quarkchain/tools/external_miner.py --config /code/pyquarkchain/testnet/2/cluster_config_template.json --worker 1 --shard <shard ID>
 ```
 
-To monitor the current state of the network (e.g. chain height, account balance) refer to the [stats](https://github.com/QuarkChain/pyquarkchain/wiki/stats-tool) section for more details.
+* To monitor the current state of the network (e.g. chain height, account balance) refer to [[stats tool]].
+* To count the number of blocks by miner address refer to [[Count blocks by miner address]].
 
 # Configure the Network
 
