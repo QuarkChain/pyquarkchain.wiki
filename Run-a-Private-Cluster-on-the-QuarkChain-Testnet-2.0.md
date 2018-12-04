@@ -72,7 +72,7 @@ pypy3 quarkchain/cluster/cluster.py --cluster_config /path/to/cluster_config_tem
 Here we provide detailed instructions for running a cluster and starting the mining process using a pre-built docker image. If you are interested in building everything from scratch, please refer to this [Dockerfile](https://github.com/QuarkChain/pyquarkchain/blob/master/testnet/2/Dockerfile) for more details.
 
 ```bash
-$ docker pull ninjaahhh/pyquarkchain:testnet2
+$ docker pull ninjaahhh/pyquarkchain:testnet<version>  # NOTE the version should be in sync with the release version, e.g. ninjaahhh/pyquarkchain:testnet2.2.0
 
 # recommend using some window management tool to start
 # different programs, for example `screen` or `tmux`.
