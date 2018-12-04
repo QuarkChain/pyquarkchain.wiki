@@ -1,5 +1,37 @@
 The use of Testnet 2.0 is subject to our terms and conditions available at: https://quarkchain.io/testnet-2-0-terms-and-conditions/
 
+# Quick Start: Use Docker Image to Start a Cluster and Mining
+
+Here we provide detailed instructions for running a cluster and starting the mining process using a pre-built docker image. If you are interested in building everything from scratch, please refer to this [Dockerfile](https://github.com/QuarkChain/pyquarkchain/blob/master/testnet/2/Dockerfile) for more details.
+
+```bash
+$ docker pull ninjaahhh/pyquarkchain:testnet<version>  # NOTE the version should be in sync with the release version, e.g. ninjaahhh/pyquarkchain:testnet2.2.0
+
+# recommend using some window management tool to start
+# different programs, for example `screen` or `tmux`.
+$ docker run -it -p 38291:38291 -p 38391:38391 -p 38491:38491 -p 38291:38291/udp ninjaahhh/pyquarkchain:testnet2
+
+# INSIDE the container
+# IMPORTANT: update coinbase address for mining
+# refer to [Configure the Network] section(https://github.com/QuarkChain/pyquarkchain/wiki/Run-a-Private-Cluster-on-the-QuarkChain-Testnet-2.0#configure-the-network) if unclear
+# Use the following command or directly modify `testnet/2/cluster_config_template.json`
+/code/pyquarkchain# pypy3 quarkchain/tools/miner_address.py
+ 
+# start the cluster
+/code/pyquarkchain# pypy3 quarkchain/cluster/cluster.py --cluster_config /code/pyquarkchain/testnet/2/cluster_config_template.json
+
+# to start mining in another screen (outside of container)
+# note this is only a sample mining program. feel free to change 
+# `external_miner_manager.sh` and `external_miner.py`
+# for example, to disable debug print, should change `Miner.mine_loop` constructor
+# arg in `external_miner.py`
+$ docker ps  # find container ID
+$ docker exec -it <container ID> quarkchain/tools/external_miner_manager.sh -c /code/pyquarkchain/testnet/2/cluster_config_template.json -p 9 -t 1 -h localhost
+
+# Or, you can specify the shard ID which you want to mine, the command should be:
+$ docker exec -it <container ID> pypy3 quarkchain/tools/external_miner.py --config /code/pyquarkchain/testnet/2/cluster_config_template.json --worker 1 --shard <shard ID>
+```
+
 # Configure the Network
 
 First, you'll need to set up the configuration of your network, which all nodes need to be aware of and agree upon. We provide an example config JSON in the repo (`testnet/2/cluster_config_template.json`). **Note that many parameters in the config are part the consensus, please be very cautious when changing them.** For example, `COINBASE_AMOUNT` is one such parameter, changing it to another value effectively creates a fork in the network.
@@ -65,36 +97,4 @@ With the mining state defines in the above JSON file, you can start running the 
 
 ```bash
 pypy3 quarkchain/cluster/cluster.py --cluster_config /path/to/cluster_config_template.json
-```
-
-# Quick Start: Use Docker Image to Start a Cluster and Mining
-
-Here we provide detailed instructions for running a cluster and starting the mining process using a pre-built docker image. If you are interested in building everything from scratch, please refer to this [Dockerfile](https://github.com/QuarkChain/pyquarkchain/blob/master/testnet/2/Dockerfile) for more details.
-
-```bash
-$ docker pull ninjaahhh/pyquarkchain:testnet<version>  # NOTE the version should be in sync with the release version, e.g. ninjaahhh/pyquarkchain:testnet2.2.0
-
-# recommend using some window management tool to start
-# different programs, for example `screen` or `tmux`.
-$ docker run -it -p 38291:38291 -p 38391:38391 -p 38491:38491 -p 38291:38291/udp ninjaahhh/pyquarkchain:testnet2
-
-# INSIDE the container
-# IMPORTANT: update coinbase address for mining
-# refer to [the beginning of this doc](https://github.com/QuarkChain/pyquarkchain/wiki/Run-a-Private-Cluster-on-the-QuarkChain-Testnet-2.0#configure-the-network) if unclear
-# Use the following command or directly modify `testnet/2/cluster_config_template.json`
-/code/pyquarkchain# pypy3 quarkchain/tools/miner_address.py
- 
-# start the cluster
-/code/pyquarkchain# pypy3 quarkchain/cluster/cluster.py --cluster_config /code/pyquarkchain/testnet/2/cluster_config_template.json
-
-# to start mining in another screen (outside of container)
-# note this is only a sample mining program. feel free to change 
-# `external_miner_manager.sh` and `external_miner.py`
-# for example, to disable debug print, should change `Miner.mine_loop` constructor
-# arg in `external_miner.py`
-$ docker ps  # find container ID
-$ docker exec -it <container ID> quarkchain/tools/external_miner_manager.sh -c /code/pyquarkchain/testnet/2/cluster_config_template.json -p 9 -t 1 -h localhost
-
-# Or, you can specify the shard ID which you want to mine, the command should be:
-$ docker exec -it <container ID> pypy3 quarkchain/tools/external_miner.py --config /code/pyquarkchain/testnet/2/cluster_config_template.json --worker 1 --shard <shard ID>
 ```
