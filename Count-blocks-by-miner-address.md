@@ -2,8 +2,8 @@
 [pyquarkchain/quarkchain/testnet/block_owners.py](https://github.com/QuarkChain/pyquarkchain/blob/master/quarkchain/testnet/block_owners.py)
 
 ## Instruction
-The tool will process the database of the master node and count the shard blocks by miner address.
-**You must shutdown the cluster if there is one running** because the cluster holds a lock on the database preventing the tool from reading the database.
+The tool will read the database of the master node and count the shard blocks by miner address.
+**You must shutdown the cluster if there is one running** because the cluster holds a lock on the database preventing the tool from reading it.
 
 ```
 qkc@mac:~/projects/pyquarkchain/quarkchain/testnet$ python block_owners.py --db=/Users/qkc/testnet2/data/master.db/
