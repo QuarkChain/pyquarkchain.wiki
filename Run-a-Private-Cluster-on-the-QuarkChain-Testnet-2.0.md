@@ -32,6 +32,8 @@ $ docker exec -it <container ID> quarkchain/tools/external_miner_manager.sh -c /
 $ docker exec -it <container ID> pypy3 quarkchain/tools/external_miner.py --config /code/pyquarkchain/testnet/2/cluster_config_template.json --worker 1 --shard <shard ID>
 ```
 
+To monitor the current state of the network (e.g. chain height, account balance) refer to the [stats](https://github.com/QuarkChain/pyquarkchain/wiki/stats-tool) section for more details.
+
 # Configure the Network
 
 First, you'll need to set up the configuration of your network, which all nodes need to be aware of and agree upon. We provide an example config JSON in the repo (`testnet/2/cluster_config_template.json`). **Note that many parameters in the config are part the consensus, please be very cautious when changing them.** For example, `COINBASE_AMOUNT` is one such parameter, changing it to another value effectively creates a fork in the network.
