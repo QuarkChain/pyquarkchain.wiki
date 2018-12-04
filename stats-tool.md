@@ -29,7 +29,7 @@ QuarkChain Cluster Stats
 
 CPU:                8
 Memory:             16 GB
-IP:                 54.203.168.137
+IP:                 localhost
 Shards:             8
 Network Id:         22
 Peers:              78.1.187.232:38291, 54.187.247.171:38291
