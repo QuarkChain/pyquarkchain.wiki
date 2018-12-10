@@ -29,7 +29,8 @@ See the sidebar for more pages and posts.
 * [[Private Network Setting, Port Forwarding]]
 * [[Run a Private Cluster on the QuarkChain Testnet 2.0]]
 * [[Demo Implementation of CPU Mining]]
-
+* [[Testnet2 Schedule]]
+* [[Testnet Mining Result]]
 
 ## Loadtest
 * [Development Setup](https://github.com/QuarkChain/pyquarkchain#development-setup)
