@@ -1,6 +1,4 @@
-This page lists the testnet schedule for mining.
-Follow the [release page](https://github.com/QuarkChain/pyquarkchain/releases) to get the latest software.
-
+# Schedule
 ## Network ID 23
 Status: **PLANNED**
 
@@ -20,5 +18,10 @@ Status: **TERMINATED**
 
 Shard blocks confirmed by root blocks <= **960** are counted in final reward calculation.
 
-## Mining Result
+# Mining Result
 Result for terminated testnets can be found in [[Testnet Mining Result]]
+
+# Resources
+* To learn more about testnet mining and reward allocation read [medium article](https://medium.com/quarkchain-official/quarkchain-announces-official-launch-of-testnet-2-0-mining-8d16c9cd83ef)
+* To download mining software check out [release page](https://github.com/QuarkChain/pyquarkchain/releases)
+* For mining instructions read [[Run a Private Cluster on the QuarkChain Testnet 2.0]]
