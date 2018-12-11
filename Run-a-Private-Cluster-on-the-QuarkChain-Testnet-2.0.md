@@ -14,20 +14,19 @@ $ docker run -it -p 38291:38291 -p 38391:38391 -p 38491:38491 -p 38291:38291/udp
 # if you already have synced data available, can mount it during running docker (note the -v flag)
 $ docker run -v /path/to/data:/code/pyquarkchain/quarkchain/cluster/data -it -p 38291:38291 -p 38391:38391 -p 38491:38491 -p 38291:38291/udp ninjaahhh/pyquarkchain:testnet<version> 
 
-# INSIDE the container
-# IMPORTANT: update coinbase address for mining
-# refer to [Configure the Network] section(https://github.com/QuarkChain/pyquarkchain/wiki/Run-a-Private-Cluster-on-the-QuarkChain-Testnet-2.0#configure-the-network) if unclear
-# Use the following command or directly modify `testnet/2/cluster_config_template.json`
-/code/pyquarkchain# pypy3 quarkchain/tools/miner_address.py
-
 # (optional) if you want to download data quickly without validating the blocks,
 # you can download a snapshot of the database by running the following command.
 # Every 12 hours a snapshot of the database will be taken and uploaded by the QuarkChain team.
 # Once you start your cluster using the downloaded database your cluster only need to sync
 # the blocks mined in the past 12 hours or less.
 curl https://s3-us-west-2.amazonaws.com/testnet2/data/22/`curl https://s3-us-west-2.amazonaws.com/testnet2/data/22/LATEST`.tar.gz --output data.tar.gz | tar xvfz data.tar.gz
-# Move the database to the right place as specified in the config ("DB_PATH_ROOT")
-mv data /code/pyquarkchain/quarkchain/cluster/
+mv data /path/to/data  # then mount the data folder as in previous "docker run" command
+
+# INSIDE the container
+# IMPORTANT: update coinbase address for mining
+# refer to [Configure the Network] section(https://github.com/QuarkChain/pyquarkchain/wiki/Run-a-Private-Cluster-on-the-QuarkChain-Testnet-2.0#configure-the-network) if unclear
+# Use the following command or directly modify `testnet/2/cluster_config_template.json`
+/code/pyquarkchain# pypy3 quarkchain/tools/miner_address.py
  
 # start the cluster
 /code/pyquarkchain# pypy3 quarkchain/cluster/cluster.py --cluster_config /code/pyquarkchain/testnet/2/cluster_config_template.json
