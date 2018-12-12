@@ -1,8 +1,9 @@
 # Schedule
+*All time in PST*
 ## Network ID 23
 Status: **PLANNED**
 
-Planned start date: **12/12/2018**
+Planned start date: **12/13/2018**
 
 Will release new docker image and instructions for mining.
 
