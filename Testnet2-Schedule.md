@@ -3,12 +3,12 @@
 ## Network ID 23
 Status: **PLANNED**
 
-Planned start date: **12/13/2018**
+Planned start time: **12/13/2018 15:00 PST**
 
 Will release new docker image and instructions for mining.
 
 ## Network ID 22
-Status: **RUNNING**
+Status: **TERMINATED**
 
 Planned termination date: **12/12/2018**
 
