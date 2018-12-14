@@ -1,7 +1,7 @@
 # Schedule
 *All time in PST*
 ## Network ID 23
-Status: **PLANNED**
+Status: **RUNNING**
 
 Planned start time: **12/13/2018 15:00 PST**
 
