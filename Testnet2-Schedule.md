@@ -5,7 +5,7 @@ Status: **RUNNING**
 
 Planned start time: **12/13/2018 15:00 PST**
 
-Will release new docker image and instructions for mining.
+For release notes and new docker image, please see [release notes](https://github.com/QuarkChain/pyquarkchain/releases)
 
 ## Network ID 22
 Status: **TERMINATED**
