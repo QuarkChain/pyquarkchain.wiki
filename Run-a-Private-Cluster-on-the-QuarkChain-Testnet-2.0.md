@@ -19,7 +19,7 @@ $ docker run -v /path/to/data:/code/pyquarkchain/quarkchain/cluster/data -it -p 
 # Every 12 hours a snapshot of the database will be taken and uploaded by the QuarkChain team.
 # Once you start your cluster using the downloaded database your cluster only need to sync
 # the blocks mined in the past 12 hours or less.
-curl https://s3-us-west-2.amazonaws.com/testnet2/data/22/$(curl -s https://s3-us-west-2.amazonaws.com/testnet2/data/22/LATEST).tar.gz --output data.tar.gz && tar xvfz data.tar.gz
+curl https://s3-us-west-2.amazonaws.com/testnet2/data/23/$(curl -s https://s3-us-west-2.amazonaws.com/testnet2/data/23/LATEST).tar.gz --output data.tar.gz && tar xvfz data.tar.gz
 mv data /path/to/data  # then mount the data folder as in previous "docker run" command
 
 # INSIDE the container
