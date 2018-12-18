@@ -26,10 +26,10 @@ mv data /path/to/data  # then mount the data folder as in previous "docker run" 
 # IMPORTANT: update coinbase address for mining
 # refer to [Configure the Network] section(https://github.com/QuarkChain/pyquarkchain/wiki/Run-a-Private-Cluster-on-the-QuarkChain-Testnet-2.0#configure-the-network) if unclear
 # Use the following command or directly modify `testnet/2/cluster_config_template.json`
-/code/pyquarkchain# pypy3 quarkchain/tools/miner_address.py
+/code/pyquarkchain# python3 quarkchain/tools/miner_address.py
  
 # start the cluster
-/code/pyquarkchain# pypy3 quarkchain/cluster/cluster.py --cluster_config /code/pyquarkchain/testnet/2/cluster_config_template.json
+/code/pyquarkchain# python3 quarkchain/cluster/cluster.py --cluster_config /code/pyquarkchain/testnet/2/cluster_config_template.json
 
 # to start mining in another screen (outside of container)
 # note this is only a sample mining program. feel free to change 
@@ -40,7 +40,7 @@ $ docker ps  # find container ID
 $ docker exec -it <container ID> quarkchain/tools/external_miner_manager.sh -c /code/pyquarkchain/testnet/2/cluster_config_template.json -p 8 -h localhost
 
 # Or, you can specify the shard ID which you want to mine, the command should be:
-$ docker exec -it <container ID> pypy3 quarkchain/tools/external_miner.py --config /code/pyquarkchain/testnet/2/cluster_config_template.json --worker 1 --shard <shard ID>
+$ docker exec -it <container ID> python3 quarkchain/tools/external_miner.py --config /code/pyquarkchain/testnet/2/cluster_config_template.json --worker 1 --shard <shard ID>
 ```
 
 * To monitor the current state of the network (e.g. chain height, account balance) refer to [[stats tool]].
@@ -110,5 +110,5 @@ where shard id 0 ~ 3 are Ethash, shard id 4 ~ 5 are Double Sha256, and shard id 
 With the mining state defines in the above JSON file, you can start running the cluster with P2P network on a single machine. The default cluster has 8 shards and 8 slaves.
 
 ```bash
-pypy3 quarkchain/cluster/cluster.py --cluster_config /path/to/cluster_config_template.json
+python3 quarkchain/cluster/cluster.py --cluster_config /path/to/cluster_config_template.json
 ```
