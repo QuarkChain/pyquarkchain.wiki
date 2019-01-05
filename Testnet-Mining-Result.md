@@ -1,3 +1,4 @@
+_The following results showing the blocks confirmed by root chain in 2018 will be X2 in the final reward calculation._
 ## Network ID 23
 ### Confirmed by root blocks <= height [25788](https://testnet2.quarkchain.io/block/25788) 2019-01-01 00:00:01 PST
 ```
