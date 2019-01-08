@@ -14,6 +14,7 @@ See the sidebar for more pages and posts.
 * [QuarkChain Explained, Part 4: Sharding in QuarkChain: Consensus](https://medium.com/quarkchain-official/quarkchain-explained-part-4-sharding-in-quarkchain-consensus-8032704319bd)
 * [Order-Statistics-Based Hash Algorithm](https://medium.com/quarkchain-official/order-statistics-based-hash-algorithm-e40f108563c4)
 * [Supporting Multi-Native-Tokens in a Single Blockchain](https://medium.com/quarkchain-official/supporting-multi-native-tokens-in-a-single-blockchain-686fc65f5931)
+* [Proof of Staked Work — A Simple PoW/PoS Hybrid Consensus](https://medium.com/quarkchain-official/proof-of-staked-work-ef36f9499279)
 
 ## Design
 * [[Address, Shard Id, Branch]]
