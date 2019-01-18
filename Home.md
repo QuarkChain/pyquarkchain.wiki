@@ -23,6 +23,7 @@ See the sidebar for more pages and posts.
 * [[Id vs. Hash]]
 * [[Cluster]]
 * [[Cross Shard Transaction]]
+* [[Multi Native Token in QuarkChain]]
 
 ## QuarkChain Mining
 * [[Introduction of Mining Algorithms]]
