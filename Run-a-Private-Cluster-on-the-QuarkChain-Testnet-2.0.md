@@ -39,8 +39,8 @@ mv data /path/to/data  # then mount the data folder as in previous "docker run" 
 $ docker ps  # find container ID
 $ docker exec -it <container ID> quarkchain/tools/external_miner_manager.sh -c /code/pyquarkchain/testnet/2/cluster_config_template.json -p 8 -h localhost
 
-# Or, you can specify the shard ID which you want to mine, the command should be:
-$ docker exec -it <container ID> python3 quarkchain/tools/external_miner.py --config /code/pyquarkchain/testnet/2/cluster_config_template.json --worker 1 --shard <shard ID>
+# Or, you can specify the full shard key which you want to mine, the command should be:
+$ docker exec -it <container ID> python3 quarkchain/tools/external_miner.py --config /code/pyquarkchain/testnet/2/cluster_config_template.json --worker 1 --shard <full shard key>
 ```
 
 * To monitor the current state of the network (e.g. chain height, account balance) refer to [[stats tool]].
