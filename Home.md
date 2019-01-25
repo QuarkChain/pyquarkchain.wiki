@@ -32,6 +32,7 @@ See the sidebar for more pages and posts.
 * [[Run a Private Cluster on the QuarkChain Testnet 2.0]]
 * [[Demo Implementation of CPU Mining]]
 * [[Testnet2 Schedule]]
+  * [[Testnet 2.4 Overview]]
 * [[Testnet Mining Result]]
 
 ## Loadtest
