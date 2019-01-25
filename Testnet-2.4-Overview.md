@@ -42,7 +42,7 @@ We also enabled Proof of Staked Work (PoSW) hybrid consensus on certain shards t
 
 The current stage includes implementation of difficulty lowering for miners who stake more than certain amount of TQKC tokens (see the end of this page for actual numbers) during a certain range of block period, plus a lock-up period for miners. Let's use an example to illustrate the ideas.
 
-If we use a window of size 10, and use 100 TQKC as the minimu stake to enjoy the lower difficulty benefit, a miner without any tokens will mine every block with normal difficulty; if he has 100 TQKC, then 1 in 10 blocks he can mine with lowered block difficulty; if he has 10 * 100 = 1000 TQKC, then every block he decide to mine can have a lower effective block difficulty.
+If we use a window of size 10, and use 100 TQKC as the minimum stake to enjoy the lower difficulty benefit, a miner without any tokens will mine every block with normal difficulty; if he has 100 TQKC, then 1 in 10 blocks he can mine with lowered block difficulty; if he has 10 * 100 = 1000 TQKC, then every block he decide to mine can have a lower effective block difficulty.
 
 Also, after he mined a block, he can't move the stakes out of the coinbase address for 10 blocks, which is to help estimate stakes accurately.
 
