@@ -2,7 +2,7 @@
 
 ## Processing Cross-Shard Transaction
 
-It takes three steps to complete a cross-shard transaction involving intra-cluster RPCs as described in [[Cluster]].
+It takes three steps to complete a cross-shard transaction involving intra-cluster RPCs as described in [[Cluster Design]].
 
 1. The source shard (decided by the `fromFullShardId`) processes the transaction by deducting the transaction value and gas fee from the sender's account. As the receiver of this transfer is on a different shard, a cross-shard deposit record (*R*) is created and send to the destination shard (`toFullShardId`) so that the recevier can be credited later. Same as processing in-shard transactions a block (*A*) is created and mined to confirm this transaction and others. The state root in the block header reflects the value deduction on the sender's account.
 
