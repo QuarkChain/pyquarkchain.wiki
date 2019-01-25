@@ -21,7 +21,7 @@ See the sidebar for more pages and posts.
 * [[Transaction Format]]
 * [[Smart Contract]]
 * [[Id vs. Hash]]
-* [[Cluster]]
+* [[Cluster Design]]
 * [[Cross Shard Transaction]]
 * [[Multi Native Token in QuarkChain]]
 
