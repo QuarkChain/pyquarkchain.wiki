@@ -9,6 +9,14 @@ The current implementation of pyquarkchain holds a strong assumption on consiste
 The following explains the specific ordering of events and provides code pointers reagarding some of the important cluster operations. 
 
 ### Adding Shard Block
+
+There are 3 ways to add shard blocks.
+1. `Synchronizer` (in shard.py) that download blocks starting from a given header going backward to the latest known block in local db
+2. `Shard.handle_new_block` which handles the blocks broadcasted from peers. This path is mainly for propagating new blocks mined across the network. (`CommandOp.NEW_BLOCK_MINOR`)
+3. `SlaveServer.handle_sync_minor_block_list_request` is called by Master to download and add missing shard blocks when syncing root blocks
+
+Ultimately they follow the same path.
+
 Each step starts after the previous one completes (i.e. all the RPCs returned).
 1. The shard validates the block, updating the local shard chain, EVM state, and put the block in db. (`Shard.add_block`)
 2. The shard broadcasts the block (header hash, [xshard tx]) (`CrossShardTransactionDeposits`) to all its [neighbor]() shards in parallel. (`SlaveServer.broadcast_xshard_tx_list`)
@@ -16,7 +24,13 @@ Each step starts after the previous one completes (i.e. all the RPCs returned).
 
 This process guarantees that if the root chain has a shard block then this exact shard block must have been known to all the shards reaching a consistent cluster state - all the processes in the cluster have this shard block. This guarantee is required for adding root block (as described below) to succeed.
 
+#### Note on Concurrency
+Adding different shard blocks concurrently will not affect the consistent state of each other. However, special care is needed when adding the same block concurrently. The add block call should only return after the cluster has reached consistency on the block being added, i.e., completing all the three steps above. You may see in `Shard.add_block` later calls of adding the same block will block on a future in `Shard.add_block_futures` if a previosu call has not finished.
+
+
 ### Adding Root Block
+Simpler than adding shard blocks all root blocks are added through a single entry point - `Synchronizer` (in master.py) which only allows adding one root block at a time. Adding root blocks concurrently could easily lead to inconsistent view on Shard servers and thus is forbidden in the current implementation.
+
 Each step starts after the previous one completes (i.e. all the RPCs returned).
 1. If the root block contains shard blocks that are unknown to the root chain, it will ask shards to download and add those missing shard blocks from peer cluster. (`SyncMinorBlockListRequest`)
 2. The root chain validates the block, updating the local root chain, and put the block in db. (`Master.add_root_block`)
