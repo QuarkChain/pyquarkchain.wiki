@@ -11,8 +11,8 @@ The following explains the specific ordering of events and provides code pointer
 ### Adding Shard Block
 Each step starts after the previous one completes (i.e. all the RPCs returned).
 1. The shard validates the block, updating the local shard chain, EVM state, and put the block in db. (`Shard.add_block`)
-2. The shard broadcasts the block (header hash, [xshard tx]) (`CrossShardTransactionDeposits`) to all its [neighbor]() shards in parallel. (`Slave.broadcast_xshard_tx_list`)
-3. The shard sends the block header to root chain and the root chain will persist the header in its db. (`Slave.send_minor_block_header_to_master`)
+2. The shard broadcasts the block (header hash, [xshard tx]) (`CrossShardTransactionDeposits`) to all its [neighbor]() shards in parallel. (`SlaveServer.broadcast_xshard_tx_list`)
+3. The shard sends the block header to root chain and the root chain will persist the header in its db. (`SlaveServer.send_minor_block_header_to_master`)
 
 This process guarantees that if the root chain has a shard block then this exact shard block must have been known to all the shards reaching a consistent cluster state - all the processes in the cluster have this shard block. This guarantee is required for adding root block (as described below) to succeed.
 
@@ -28,15 +28,15 @@ It takes the following steps to initialize a cluster. All the connections are bi
 
 *Master server handles the rest in `MasterServer.__init_cluster()`*
 
-2. Master initiates connections to all the slave servers following `ClusterConfig.SLAVE_LIST`
-3. Master directs slaves to connect to each other
+2. Master initiates connections to all the slave servers following `ClusterConfig.SLAVE_LIST` (`MasterServer.__connect_to_slaves`)
+3. Master directs slaves to connect to each other (`MasterServer.__setup_slave_to_slave_connections`)
 
 *All the servers are connected with each other after the above steps*
 
-4. Recover cluster state as described below
+4. Recover cluster state as described below (`MasterServer.__init_shards`)
 
 ### Recovering Cluster State
 Recovery means reconstructing the necessary in-memory data structure from db to allow the cluster to function. 
-1. The root chain first recovers the head of the root chain from db and then recovers the root chain from the head following the prev hash pointer. Only recent blocks are loaded into memory.
-2. The root chain broadcast the recovered head to all the shards.
-3. Each shard takes the latest shard block from the root head as the new shard head. Then it recovers the shard chain from the new head following the prev hash pointer. Only recent blocks are loaded into memory.
+1. The root chain first identifies the head of the chain by looking up the `tipHash` from db. However, there is no guarantee that the cluster has reached a consistent state regarding this block. But its parent is guaranteed to be consistent in the cluster. So the parent block of `tipHash` becomes the new head and recent blocks are loaded into memory following the `hash_prev_block` hash pointer. (`RootDb.__recover_from_db`)
+2. The root chain broadcast the recovered new head to all the shards. (`MasterServer.__init_shards`)
+3. Each shard finds the latest shard block confirmed by the root blocks up to the recovered new head and use it as the new shard head. Then it recovers the shard chain from the new shard head following the prev hash pointer. Only recent blocks are loaded into memory. (`ShardState.init_from_root_block`)
