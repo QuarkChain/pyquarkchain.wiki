@@ -17,7 +17,7 @@ See the sidebar for more pages and posts.
 * [Proof of Staked Work — A Simple PoW/PoS Hybrid Consensus](https://medium.com/quarkchain-official/proof-of-staked-work-ef36f9499279)
 
 ## Design
-* [[Address, Shard Id, Branch]]
+* [[Address, Shard Key, Chain Id, Shard Id]]
 * [[Transaction Format]]
 * [[Smart Contract]]
 * [[Id vs. Hash]]
