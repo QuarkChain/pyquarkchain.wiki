@@ -2,6 +2,12 @@
 
 As a cluster consists of multiple processes - master owning the root chain, slaves each owning one or more shard chains, it requires multiple RPCs among them to reach a consistent cluster state when adding new blocks into the cluster. The order of RPCs is also important to allow a consistent cluster state to be recovered no matter when the cluster is stopped and restarted.
 
+Whenever a new block is received by the cluster, either actively being downloaded by the synchronizers or passively being broadcasted from peers, it will first be validated and added to a specific blockchain by one of the servers in the cluster, and then the server will forward relevant information to all the other servers in the cluster to let everyone know about this new block. **Consistent cluster state is reached when all the servers in the cluster have persisted the relevant information regarding the new block.** (Note that when neighbor rule comes into play the consistent state is only considering neighbor shards.)
+
+The current implementation of pyquarkchain holds a strong assumption on consistent state. Best efforts are made to crash the cluster if inconsistency is detected. It is better to crash onsite and leave a useful stacktrace for debugging than allowing inconsistent data leading to eventual failures.
+
+The following explains the specific ordering of events and provides code pointers reagarding some of the important cluster operations. 
+
 ### Adding Shard Block
 Each step starts after the previous one completes (i.e. all the RPCs returned).
 1. The shard validates the block, updating the local shard chain, EVM state, and put the block in db.
