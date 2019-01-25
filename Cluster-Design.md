@@ -8,7 +8,7 @@ The current implementation of pyquarkchain holds a strong assumption on consiste
 
 The following explains the specific ordering of events and provides code pointers reagarding some of the important cluster operations. 
 
-### Adding Shard Block
+# Adding Shard Blocks
 
 There are 3 ways to add shard blocks.
 1. `Synchronizer` (in shard.py) that download blocks starting from a given header going backward to the latest known block in local db
@@ -24,11 +24,13 @@ Each step starts after the previous one completes (i.e. all the RPCs returned).
 
 This process guarantees that if the root chain has a shard block then this exact shard block must have been known to all the shards reaching a consistent cluster state - all the processes in the cluster have this shard block. This guarantee is required for adding root block (as described below) to succeed.
 
-#### Note on Concurrency
-Adding different shard blocks concurrently will not affect the consistent state of each other. However, special care is needed when adding the same block concurrently. The add block call should only return after the cluster has reached consistency on the block being added, i.e., completing all the three steps above. You may see in `Shard.add_block` later calls of adding the same block will block on a future in `Shard.add_block_futures` if a previosu call has not finished.
+## Note on Concurrency
+
+Adding different shard blocks concurrently will not affect the consistent state of each other. However, special care is needed when adding the same block concurrently. The add block call should only return after the cluster has reached consistency on the block being added, i.e., completing all the three steps above. You may see in `Shard.add_block` later calls of adding the same block will block on a future in `Shard.add_block_futures` if a previous call has not finished.
 
 
-### Adding Root Block
+# Adding Root Blocks
+
 Simpler than adding shard blocks all root blocks are added through a single entry point - `Synchronizer` (in master.py) which only allows adding one root block at a time. Adding root blocks concurrently could easily lead to inconsistent view on Shard servers and thus is forbidden in the current implementation.
 
 Each step starts after the previous one completes (i.e. all the RPCs returned).
@@ -36,7 +38,7 @@ Each step starts after the previous one completes (i.e. all the RPCs returned).
 2. The root chain validates the block, updating the local root chain, and put the block in db. (`Master.add_root_block`)
 3. The root chain broadcast the root block to all the shards making the `CrossShardTransactionDeposit`s available for the destination shard to confirm. (`AddRootBlockRequest`)
 
-### Cluster Initialization
+# Cluster Initialization
 It takes the following steps to initialize a cluster. All the connections are bidirectional.
 1. Start master and slave servers (implemented in `cluster.py`)
 
@@ -49,11 +51,12 @@ It takes the following steps to initialize a cluster. All the connections are bi
 
 4. Recover cluster state as described below (`MasterServer.__init_shards`)
 
-### Recovering Cluster State
+# Recovering Cluster State
+
 Recovery means reconstructing the necessary in-memory data structure from db to allow the cluster to function. 
 1. The root chain first identifies the head of the chain by looking up the `tipHash` from db. However, there is no guarantee that the cluster has reached a consistent state regarding this block. But its parent is guaranteed to be consistent in the cluster. So the parent block of `tipHash` becomes the new head and recent blocks are loaded into memory following the `hash_prev_block` hash pointer. (`RootDb.__recover_from_db`)
 2. The root chain broadcast the recovered new head to all the shards. (`MasterServer.__init_shards`)
 3. Each shard finds the latest shard block confirmed by the root blocks up to the recovered new head and use it as the new shard head. Then it recovers the shard chain from the new shard head following the prev hash pointer. Only recent blocks are loaded into memory. (`ShardState.init_from_root_block`)
 
-### Adding Shard Dynamically
+# Adding Shard Dynamically
 Shard chains can be created at certain root heights (specified by `ShardGenesis.ROOT_HEIGHT`). Whenever a Slave server receives a root block from the Master it will check the config and see if the height of the root block has reached the `ShardGenesis.ROOT_HEIGHT` of any shards (`SlaveServer.create_shards`. If such shard is found it will be created and its genesis block will be created referring to the root block (`Shard.__init_genesis_state`). If later comes another root block with the same height (due to fork) a new genesis shard block will be created referring to the new root block. Eventually, the genesis block referring to the root block on the longest root chain will win, just like any other shard blocks following the same root chain first consensus.
