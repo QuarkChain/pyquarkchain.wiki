@@ -1,9 +1,19 @@
 # Schedule
 *All time in PST*
+
+## Network ID 24
+Status: **PLANNED**
+
+Planned start time: Right after terminating network 23. (See the termination time for network 23 below)
+
+[[Testnet 2.4 Overview]]
+
 ## Network ID 23
 Status: **RUNNING**
 
-Planned start time: **12/13/2018 15:00 PST**
+Start time: **12/13/2018 15:00 PST**
+
+Planned termination time: **Root height 60,000**
 
 For release notes and new docker image, please see [release notes](https://github.com/QuarkChain/pyquarkchain/releases)
 
