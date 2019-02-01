@@ -78,7 +78,7 @@ Following is a snippet of the config for a single shard.
                     "NONCE": 0,
                     "ALLOC": {}
                 },
-                "COINBASE_ADDRESS":  "000000000000000000000000000000000000000000000000", 
+                "COINBASE_ADDRESS":  "D50F23E410711C1391F5Ef88fC11245e564c76840000EF5e", 
                 "COINBASE_AMOUNT": 5,
                 "GAS_LIMIT_EMA_DENOMINATOR": 1024,
                 "GAS_LIMIT_ADJUSTMENT_FACTOR": 1024,
