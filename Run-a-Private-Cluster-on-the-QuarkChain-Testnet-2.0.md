@@ -12,7 +12,7 @@ $ docker pull qcgg/pyquarkchain:testnet<version>
 # different programs, for example `screen` or `tmux`.
 $ docker run -it -p 38291:38291 -p 38391:38391 -p 38491:38491 -p 38291:38291/udp qcgg/pyquarkchain:testnet<version> 
 # if you already have synced data available, can mount it during running docker (note the -v flag)
-$ docker run -v /path/to/data:/code/pyquarkchain/quarkchain/cluster/data -it -p 38291:38291 -p 38391:38391 -p 38491:38491 -p 38291:38291/udp qcgg/pyquarkchain:testnet<version> 
+$ docker run -v /path/to/data:/code/pyquarkchain/quarkchain/cluster/qkc-data/testnet24 -it -p 38291:38291 -p 38391:38391 -p 38491:38491 -p 38291:38291/udp qcgg/pyquarkchain:testnet<version> 
 
 # (optional) if you want to download data quickly without validating the blocks,
 # you can download a snapshot of the database by running the following command.
