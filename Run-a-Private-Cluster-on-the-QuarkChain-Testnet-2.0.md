@@ -25,7 +25,7 @@ mv data /path/to/data  # then mount the data folder as in previous "docker run" 
 # INSIDE the container
 # IMPORTANT: update coinbase address for mining
 # refer to [Configure the Network] section(https://github.com/QuarkChain/pyquarkchain/wiki/Run-a-Private-Cluster-on-the-QuarkChain-Testnet-2.0#configure-the-network) if unclear
-# Use the following command or directly modify `testnet/2/cluster_config_template.json`
+# Use the following command or directly modify `testnet/2.4/cluster_config_template.json`
 /code/pyquarkchain# python3 quarkchain/tools/miner_address.py
  
 # start the cluster
