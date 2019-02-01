@@ -5,7 +5,7 @@ The use of Testnet 2.0 is subject to our terms and conditions available at: http
 Here we provide detailed instructions for running a cluster and starting the mining process using a pre-built docker image. If you are interested in building everything from scratch, please refer to this [Dockerfile](https://github.com/QuarkChain/pyquarkchain/blob/master/testnet/2/Dockerfile) for more details.
 
 ```bash
-# NOTE the version should be in sync with the release version, e.g. ninjaahhh/pyquarkchain:testnet2.2.0
+# NOTE the version should be in sync with the release version, e.g. ninjaahhh/pyquarkchain:testnet2.4.0
 $ docker pull ninjaahhh/pyquarkchain:testnet<version> 
 
 # recommend using some window management tool to start
@@ -19,7 +19,7 @@ $ docker run -v /path/to/data:/code/pyquarkchain/quarkchain/cluster/data -it -p 
 # Every 12 hours a snapshot of the database will be taken and uploaded by the QuarkChain team.
 # Once you start your cluster using the downloaded database your cluster only need to sync
 # the blocks mined in the past 12 hours or less.
-curl https://s3-us-west-2.amazonaws.com/testnet2/data/23/$(curl -s https://s3-us-west-2.amazonaws.com/testnet2/data/23/LATEST).tar.gz --output data.tar.gz && tar xvfz data.tar.gz
+curl https://s3-us-west-2.amazonaws.com/testnet2/data/24/$(curl -s https://s3-us-west-2.amazonaws.com/testnet2/data/24/LATEST).tar.gz --output data.tar.gz && tar xvfz data.tar.gz
 mv data /path/to/data  # then mount the data folder as in previous "docker run" command
 
 # INSIDE the container
@@ -29,7 +29,7 @@ mv data /path/to/data  # then mount the data folder as in previous "docker run" 
 /code/pyquarkchain# python3 quarkchain/tools/miner_address.py
  
 # start the cluster
-/code/pyquarkchain# python3 quarkchain/cluster/cluster.py --cluster_config /code/pyquarkchain/testnet/2/cluster_config_template.json
+/code/pyquarkchain# python3 quarkchain/cluster/cluster.py --cluster_config /code/pyquarkchain/testnet/2.4/cluster_config_template.json
 
 # to start mining in another screen (outside of container)
 # note this is only a sample mining program. feel free to change 
@@ -37,10 +37,10 @@ mv data /path/to/data  # then mount the data folder as in previous "docker run" 
 # for example, to disable debug print, should change `Miner.mine_loop` constructor
 # arg in `external_miner.py`
 $ docker ps  # find container ID
-$ docker exec -it <container ID> quarkchain/tools/external_miner_manager.sh -c /code/pyquarkchain/testnet/2/cluster_config_template.json -p 8 -h localhost
+$ docker exec -it <container ID> quarkchain/tools/external_miner_manager.sh -c /code/pyquarkchain/testnet/2.4/cluster_config_template.json -p 8 -h localhost
 
 # Or, you can specify the full shard key which you want to mine, the command should be:
-$ docker exec -it <container ID> python3 quarkchain/tools/external_miner.py --config /code/pyquarkchain/testnet/2/cluster_config_template.json --worker 1 --shard <full shard key>
+$ docker exec -it <container ID> python3 quarkchain/tools/external_miner.py --config /code/pyquarkchain/testnet/2.4/cluster_config_template.json --worker 1 --shard <full shard key>
 ```
 
 * To monitor the current state of the network (e.g. chain height, account balance) refer to [[stats tool]].
@@ -48,15 +48,12 @@ $ docker exec -it <container ID> python3 quarkchain/tools/external_miner.py --co
 
 # Configure the Network
 
-First, you'll need to set up the configuration of your network, which all nodes need to be aware of and agree upon. We provide an example config JSON in the repo (`testnet/2/cluster_config_template.json`). **Note that many parameters in the config are part the consensus, please be very cautious when changing them.** For example, `COINBASE_AMOUNT` is one such parameter, changing it to another value effectively creates a fork in the network.
+First, you'll need to set up the configuration of your network, which all nodes need to be aware of and agree upon. We provide an example config JSON in the repo (`testnet/2.4/cluster_config_template.json`). **Note that many parameters in the config are part the consensus, please be very cautious when changing them.** For example, `COINBASE_AMOUNT` is one such parameter, changing it to another value effectively creates a fork in the network.
 
-To set up mining, **you need to open the config and specify your own coinbase address in each shard (under `QUARKCHAIN.SHARD_LIST[].COINBASE_ADDRESS`) or the root chain (under `QUARKCHAIN.ROOT.COINBASE_ADDRESS`)**. 
+To set up mining, **you need to open the config and specify your own coinbase address in each shard (under `QUARKCHAIN.CHAINS[].COINBASE_ADDRESS`) or the root chain (under `QUARKCHAIN.ROOT.COINBASE_ADDRESS`)**. 
 
 Note:
-
-(1) The coinbase address you copied should start from the 3rd character. Please remove the first two characters "0x" from the coinbase address.
-
-(2) The coinbase address in each shard should match the shard ID - an easy way to configure would be setting "0" as the last character of the coinbase address for the first shard, "1" for the second and so on. You can flexibly choose to mine on root chain with higher hash rate requirements or on shards according to your machines. We'd recommend changing the coinbase address for all shards.
+The coinbase address you copied should start from the 3rd character. Please remove the first two characters "0x" from the coinbase address.
 
 Following is a snippet of the config for a single shard.
 
@@ -81,7 +78,7 @@ Following is a snippet of the config for a single shard.
                     "NONCE": 0,
                     "ALLOC": {}
                 },
-                "COINBASE_ADDRESS":  "000000000000000000000000000000000000000000000001", 
+                "COINBASE_ADDRESS":  "000000000000000000000000000000000000000000000000", 
                 "COINBASE_AMOUNT": 5,
                 "GAS_LIMIT_EMA_DENOMINATOR": 1024,
                 "GAS_LIMIT_ADJUSTMENT_FACTOR": 1024,
