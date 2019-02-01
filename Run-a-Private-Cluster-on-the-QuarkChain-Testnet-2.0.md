@@ -5,14 +5,14 @@ The use of Testnet 2.0 is subject to our terms and conditions available at: http
 Here we provide detailed instructions for running a cluster and starting the mining process using a pre-built docker image. If you are interested in building everything from scratch, please refer to this [Dockerfile](https://github.com/QuarkChain/pyquarkchain/blob/master/testnet/2.4/Dockerfile) for more details.
 
 ```bash
-# NOTE the version should be in sync with the release version, e.g. ninjaahhh/pyquarkchain:testnet2.4.0
-$ docker pull ninjaahhh/pyquarkchain:testnet<version> 
+# NOTE the version should be in sync with the release version, e.g. qcgg/pyquarkchain:testnet2.4.0
+$ docker pull qcgg/pyquarkchain:testnet<version> 
 
 # recommend using some window management tool to start
 # different programs, for example `screen` or `tmux`.
-$ docker run -it -p 38291:38291 -p 38391:38391 -p 38491:38491 -p 38291:38291/udp ninjaahhh/pyquarkchain:testnet<version> 
+$ docker run -it -p 38291:38291 -p 38391:38391 -p 38491:38491 -p 38291:38291/udp qcgg/pyquarkchain:testnet<version> 
 # if you already have synced data available, can mount it during running docker (note the -v flag)
-$ docker run -v /path/to/data:/code/pyquarkchain/quarkchain/cluster/data -it -p 38291:38291 -p 38391:38391 -p 38491:38491 -p 38291:38291/udp ninjaahhh/pyquarkchain:testnet<version> 
+$ docker run -v /path/to/data:/code/pyquarkchain/quarkchain/cluster/data -it -p 38291:38291 -p 38391:38391 -p 38491:38491 -p 38291:38291/udp qcgg/pyquarkchain:testnet<version> 
 
 # (optional) if you want to download data quickly without validating the blocks,
 # you can download a snapshot of the database by running the following command.
