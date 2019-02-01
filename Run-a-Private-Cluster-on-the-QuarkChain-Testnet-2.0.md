@@ -2,7 +2,7 @@ The use of Testnet 2.0 is subject to our terms and conditions available at: http
 
 # Quick Start - Use Docker Image to Start a Cluster and Mining
 
-Here we provide detailed instructions for running a cluster and starting the mining process using a pre-built docker image. If you are interested in building everything from scratch, please refer to this [Dockerfile](https://github.com/QuarkChain/pyquarkchain/blob/master/testnet/2/Dockerfile) for more details.
+Here we provide detailed instructions for running a cluster and starting the mining process using a pre-built docker image. If you are interested in building everything from scratch, please refer to this [Dockerfile](https://github.com/QuarkChain/pyquarkchain/blob/master/testnet/2.4/Dockerfile) for more details.
 
 ```bash
 # NOTE the version should be in sync with the release version, e.g. ninjaahhh/pyquarkchain:testnet2.4.0
