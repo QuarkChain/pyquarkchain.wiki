@@ -100,7 +100,16 @@ Note the coinbase address is your Quarkchain wallet address (20-byte recipient +
 | 2 shards       | Double Sha256        | 10 seconds |
 | 2 shards       | Qkchash              | 10 seconds |
 
-where shard id 0 ~ 3 are Ethash, shard id 4 ~ 5 are Double Sha256, and shard id 6 ~7 are Qkchash. 
+|Chain |Shard |Hash Algo|Parameter (-s/--shards) for external_miner.py|
+| ---      | ---     |---  | --- |
+| 0     | 0 | Ethash|1|
+| 1       | 0  |Ethash             | 65537 |
+| 2       | 0   |Ethash     | 131073 |
+| 3       | 0     |Ethash        | 196609 |
+|4|0|Double Sha256|262146|
+|4|1|Double Sha256|262147|
+|5|0|Qkchash|327682|
+|5|1|Qkchash|327683|
 
 # Launch a Private Cluster 
 
