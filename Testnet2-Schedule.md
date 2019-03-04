@@ -1,15 +1,23 @@
 # Schedule
 *All time in PST*
 
-## Network ID 24
+## Network ID 25
 Status: **PLANNED**
 
-Planned start time: Right after terminating network 23. (See the termination time for network 23 below)
+Planned start time: Right after terminating network 24. (See the termination time for network 24 below)
+
+
+## Network ID 24
+Status: **RUNNING**
+
+Start time:  **02/01/2019**
+
+Planned termination time: **03/12/2019**
 
 [[Testnet 2.4 Overview]]
 
 ## Network ID 23
-Status: **RUNNING**
+Status: **TERMINATED**
 
 Start time: **12/13/2018 15:00 PST**
 
