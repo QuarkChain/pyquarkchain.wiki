@@ -12,7 +12,7 @@ Status: **RUNNING**
 
 Start time:  **02/01/2019**
 
-Planned termination time: **03/12/2019**
+Planned termination time: **Root height 58,000**
 
 [[Testnet 2.4 Overview]]
 
