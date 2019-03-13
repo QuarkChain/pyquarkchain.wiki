@@ -1,5 +1,5 @@
 ## Network ID 24
-### Confirmed by root blocks 58000
+### Confirmed by root block 58000
 ```
 Counting shard blocks from root block 58000 ac93035c8c0eaf9a7c3e6c3291e406e3996931ecca09841a8098d68a80bb7981
 
