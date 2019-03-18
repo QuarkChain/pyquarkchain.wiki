@@ -18,7 +18,7 @@ See the sidebar for more pages and posts.
 * [Supporting Multi-Native-Tokens in a Single Blockchain](https://medium.com/quarkchain-official/supporting-multi-native-tokens-in-a-single-blockchain-686fc65f5931)
 * [Proof of Staked Work — A Simple PoW/PoS Hybrid Consensus](https://medium.com/quarkchain-official/proof-of-staked-work-ef36f9499279)
 * [Slash in Proof of Staked Work with Example to ETC 51% Attack](https://medium.com/quarkchain-official/slash-in-proof-of-staked-work-with-example-to-etc-51-attack-273f84c00742)
-
+* [Fixed-Supply Token Model With Dynamically-Added Shards/Chains](https://medium.com/quarkchain-official/fixed-supply-token-model-with-dynamically-added-shards-chains-52db23a35aa3)
 
 ## Design
 * [[Address, Shard Key, Chain Id, Shard Id]]
