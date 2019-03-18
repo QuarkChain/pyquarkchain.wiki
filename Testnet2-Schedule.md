@@ -6,6 +6,7 @@ Status: **PLANNED**
 
 Planned start time: Right after terminating network 24. (See the termination time for network 24 below)
 
+[Token economic model](https://medium.com/quarkchain-official/fixed-supply-token-model-with-dynamically-added-shards-chains-52db23a35aa3)
 
 ## Network ID 24
 Status: **RUNNING**
