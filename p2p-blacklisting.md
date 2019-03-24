@@ -4,7 +4,7 @@ All blacklisting info is local to the node possessing the information, and will 
 
 Blacklisting is applied to IP addresses instead of node identity (IP+PORT+PUBKEY).
 
-## Dialout Blacklist
+## Dial-out Blacklist
 ### Criteria 
 1. when establishing secure connection with a remote node failed
 2. exemption: whitelisted node
@@ -14,7 +14,7 @@ Blacklisting is applied to IP addresses instead of node identity (IP+PORT+PUBKEY
 2. when dialing out, the node will not be picked (1 will also cause the node not being picked when dialing out)
 3. the blacklist period is 24 hours
 
-## Dialin Blacklist
+## Dial-in Blacklist
 ### Criteria 
 1. when a remote node dials in and failed to establish a secure connection
 2. p2p protocol determines the remote peer is misbehaving(**)
