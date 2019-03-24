@@ -9,7 +9,7 @@ Blacklisting is applied to IP addresses instead of node identity (IP+PORT+PUBKEY
 1. when establishing secure connection with a remote node failed
 2. exemption: whitelisted node
 3. exemption: the case of secure connection failing with error message "too many peers", "blacklisted" (*)
-### Punishment
+### Penalty
 1. the remote node will be removed from routing table; and will not be added back
 2. when dialing out, the node will not be picked (1 will also cause the node not being picked when dialing out)
 3. the blacklist period is 24 hours
@@ -20,7 +20,7 @@ Blacklisting is applied to IP addresses instead of node identity (IP+PORT+PUBKEY
 2. p2p protocol determines the remote peer is misbehaving(**)
 3. exemption: whitelisted node
 4. exemption: the case of secure connection failing with error message "too many peers"
-### Punishment
+### Penalty
 1. the remote node will be removed from routing table; and will not be added back
 2. when dialing out, the node will not be picked (1 will also cause the node not being picked when dialing out)
 3. when receiving dialins, reject the attempt with "blacklisted"
@@ -29,4 +29,4 @@ Blacklisting is applied to IP addresses instead of node identity (IP+PORT+PUBKEY
 (*) an indication of the remote node has dialin-blacklisted us, should not retaliate by blacklisting
 (**) currently, `close_with_error()` is a good indication
 
-The criteria for dialin blacklisting is more strict than that of dialout, and the punishment is more severe (for a shorter period of time).
+The criteria for dialin blacklisting is more strict than that of dialout, and the penalty is more severe (for a shorter period of time).
