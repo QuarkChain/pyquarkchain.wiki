@@ -26,7 +26,7 @@ This process guarantees that if the root chain has a shard block then this exact
 
 ## Note on Concurrency
 
-Adding different shard blocks concurrently will not affect the consistent state of each other. However, special care is needed when adding the same block concurrently. The add block call should only return after the cluster has reached consistency on the block being added, i.e., completing all the three steps above. You may see in `Shard.add_block` later calls of adding the same block will block on a future in `Shard.add_block_futures` if a previous call has not finished.
+Adding different shard blocks concurrently will not affect the consistent state of each other (think how blocks are stored in the db). However, special care is needed when adding the same block concurrently. The add block call should only return after the cluster has reached consistency on the block being added, i.e., completing all the three steps above. You may see in `Shard.add_block` later calls of adding the same block will block on a future in `Shard.add_block_futures` if a previous call has not finished.
 
 
 # Adding Root Blocks
