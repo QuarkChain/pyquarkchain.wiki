@@ -9,7 +9,7 @@
 # The root block of a minor block in a slave cannot be found in the master
 - Severity: CRITICAL
 - Expected Cluster Behavior: Shutdown
--Possible Reason: Machine/Container crashes (and fdatasync of rocksdb is not properly implemented), cluster is incorrectly implemented
+- Possible Reason: Machine/Container crashes (and fdatasync of rocksdb is not properly implemented), cluster is incorrectly implemented
 Fixes:
 1. Manually remove the minor block in the slave (tools to be provided); or
 1. Automatically scan and detect the minor block with missing root block (tools to be provided)
@@ -24,7 +24,7 @@ Fixes:
 - Severity: WARNING
 - Expected Cluster Behavior: Cluster/Slave will fail to sync minor blocks
 - Possible Reason: Cluster shutdown before the root block is committed
-Fixes:
+- Fixes:
 1. Manually add the root block to slaves (tools to be provided) 
 1. Automatically scan and detect the root block in the master while it is missing in slaves (tools to be provided)
 
