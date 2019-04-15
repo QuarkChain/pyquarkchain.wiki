@@ -19,7 +19,7 @@ See the sidebar for more pages and posts.
 * [Proof of Staked Work — A Simple PoW/PoS Hybrid Consensus](https://medium.com/quarkchain-official/proof-of-staked-work-ef36f9499279)
 * [Slash in Proof of Staked Work with Example to ETC 51% Attack](https://medium.com/quarkchain-official/slash-in-proof-of-staked-work-with-example-to-etc-51-attack-273f84c00742)
 * [Fixed-Supply Token Model With Dynamically-Added Shards/Chains](https://medium.com/quarkchain-official/fixed-supply-token-model-with-dynamically-added-shards-chains-52db23a35aa3)
-* [Cluster Inconsistent State Classification] https://github.com/QuarkChain/pyquarkchain/wiki/Cluster-Inconsistent-State-Classification
+* [Cluster Inconsistent State Classification](https://github.com/QuarkChain/pyquarkchain/wiki/Cluster-Inconsistent-State-Classification)
 
 ## Design
 * [[Address, Shard Key, Chain Id, Shard Id]]
