@@ -28,5 +28,11 @@ Fixes:
 1. Manually add the root block to slaves (tools to be provided) 
 1. Automatically scan and detect the root block in the master while it is missing in slaves (tools to be provided)
 
+# The cross-shard transaction deposits cannot be found in the target slave
+- Severity: CRITICAL
+- Expected Cluster Behavior: Cluster will redo the block and broadcast the x-shard tx deposits
+- Possible Reason: Cluster shutdown before the minor block is committed
+- Fix: https://github.com/QuarkChain/pyquarkchain/pull/493
+
 
 
