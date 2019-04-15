@@ -30,7 +30,7 @@ Fixes:
 
 # The cross-shard transaction deposits cannot be found in the target slave
 - Severity: CRITICAL
-- Expected Cluster Behavior: Cluster will redo the block and broadcast the x-shard tx deposits
+- Expected Cluster Behavior: Cluster will redo the block and broadcast the x-shard tx deposits again
 - Possible Reason: Cluster shutdown before the minor block is committed
 - Fix: https://github.com/QuarkChain/pyquarkchain/pull/493
 
