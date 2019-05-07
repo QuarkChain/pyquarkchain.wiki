@@ -45,3 +45,37 @@ Step5: Launch the mainnet cluster using the following command
 cd pyquarkchain
 python3 quarkchain/cluster/cluster.py --cluster_config $(pwd -P)/mainnet/singularity/cluster_config_template.json
 ```
+
+
+## Mainnet mining configuration
+|Chains |Hash Algorithm |Target Block Time|
+| ---      | ---       | --- |
+| Root Chain     | [[Ethash with Guardian]] | 60 seconds |
+| 6 shards       | Ethash               | 10 seconds |
+| 2 shards       | Qkchash              | 10 seconds |
+
+For specifying shards in external_miner.py (-s or --shards)
+
+|Chain |Shard |Hash Algo|Parameter for external_miner.py|
+| ---      | ---     |---  | --- |
+| 0     | 0 | Ethash|1|
+| 1       | 0  |Ethash             | 65537 |
+| 2       | 0   |Ethash     | 131073 |
+| 3       | 0     |Ethash        | 196609 |
+|4|0|Ethash|262145|
+|5|0|Ethash|327681|
+|6|0|Qkchash|393217|
+|7|0|Qkchash|458753|
+
+## GPU mining shard ID
+
+[Instructions for Ethash GPU mining](https://github.com/jyouyj/ethminer)
+
+|Chain |Shard |Hash Algo |Parameter for Ethminer shard ID|
+| ---      | ---     |---  | --- |
+| 0  | 0      | Ethash               | 1 |
+| 1  |  0      | Ethash        | 10001 |
+| 2  |  0       | Ethash              | 20001 |
+| 3  |  0       | Ethash              | 30001 |
+| 4  |  0       | Ethash              | 40001 |
+| 5  |  0       | Ethash              | 50001 |
