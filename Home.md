@@ -39,6 +39,7 @@ See the sidebar for more pages and posts.
 * [[Testnet2 Schedule]]
   * [[Testnet 2.4 Overview]]
 * [[Testnet Mining Result]]
+* [[Mainnet AWS AMI]]
 
 ## Loadtest
 * [Development Setup](https://github.com/QuarkChain/pyquarkchain#development-setup)
