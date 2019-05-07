@@ -1,0 +1,47 @@
+# Mainnet AWS AMI:
+
+AMI name:
+QuarkChain_Mainnet_Cluster_AMI
+
+AMI ID:
+ami-0750b30fd2b17b65c
+
+Region:
+Oregon
+
+Step 1: Launch the AWS instance and open the port 38291 and 38391.
+
+Step 2: If you use external mining machines, please open the JSON_RPC_HOST.
+
+```bash
+vim pyquarkchain/mainnet/singularity/cluster_config_template.json
+```
+
+Change "JSON_RPC_HOST": "127.0.0.1" to your external mining machine IP or "0.0.0.0"
+
+Noted that "0.0.0.0" is open for any addresses. If a user wants to turn it on, the user should be responsible for the access control of the service, such as preventing it being used by the public via a firewall.
+
+Step 3: Set the coinbase address.
+```bash
+export PYTHONPATH=/home/ubuntu/pyquarkchain
+python3 pyquarkchain/quarkchain/tools/miner_address.py
+```
+You can use git diff to check the results.
+```bash
+git diff
+```
+Step 4: (Optional) If you want to download data quickly without validating the blocks,
+ you can download a snapshot of the database by running the following command.
+ Every 12 hours a snapshot of the database will be taken and uploaded by the QuarkChain team.
+ Once you start your cluster using the downloaded database your cluster only need to sync
+ the blocks mined in the past 12 hours or less.
+
+```bash
+curl https://s3-us-west-2.amazonaws.com/qkcmainnet/data/`curl https://s3-us-west-2.amazonaws.com/qkcmainnet/data/LATEST`.tar.gz --output data.tar.gz
+```
+
+Step5: Launch the mainnet cluster using the following command
+```bash
+cd pyquarkchain
+python3 quarkchain/cluster/cluster.py --cluster_config $(pwd -P)/mainnet/singularity/cluster_config_template.json
+```
