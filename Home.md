@@ -34,7 +34,7 @@ See the sidebar for more pages and posts.
 * [[Introduction of Mining Algorithms]]
 * [Development Setup](https://github.com/QuarkChain/pyquarkchain#development-setup)
 * [[Private Network Setting, Port Forwarding]]
-* [[Run a Private Cluster on the QuarkChain Testnet 2.0]]
+* [[Start Clusters on the QuarkChain]]
 * [[Demo Implementation of CPU Mining]]
 * [[Testnet2 Schedule]]
   * [[Testnet 2.4 Overview]]
