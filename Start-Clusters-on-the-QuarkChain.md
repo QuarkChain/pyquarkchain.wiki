@@ -95,16 +95,16 @@ Note the coinbase address is your Quarkchain wallet address (20-byte recipient +
 
 For specifying shards in external_miner.py (-s or --shards)
 
-|Chain |Shard |Hash Algo|Parameter for external_miner.py|
-| ---      | ---     |---  | --- |
-| 0     | 0 | Ethash|1|
-| 1       | 0  |Ethash             | 65537 |
-| 2       | 0   |Ethash     | 131073 |
-| 3       | 0     |Ethash        | 196609 |
-|4|0|Ethash|262145|
-|5|0|Ethash|327681|
-|6|0|Qkchash|393217|
-|7|0|Qkchash|458753|
+|Chain |Shard |Hash Algo|Parameter for external_miner.py|Block Interval| QKC Per Block |
+| ---      | ---     |---  | --- | --- | --- |
+| 0     | 0 | Ethash|1|10s|3.25|
+| 1       | 0  |Ethash             | 65537 |10s|3.25|
+| 2       | 0   |Ethash     | 131073 |10s|3.25|
+| 3       | 0     |Ethash        | 196609 |10s|3.25|
+|4|0|Ethash|262145|10s|3.25|
+|5|0|Ethash|327681|10s|3.25|
+|6|0|Qkchash|393217|10s|3.25|
+|7|0|Qkchash|458753|10s|3.25|
 
 [Instructions for Ethash GPU mining](https://github.com/jyouyj/ethminer)
 
