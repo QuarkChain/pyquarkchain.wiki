@@ -40,6 +40,7 @@ See the sidebar for more pages and posts.
   * [[Testnet 2.4 Overview]]
 * [[Testnet Mining Result]]
 * [[Mainnet AWS AMI]]
+* [[One Buttion CPU Mining Docker]]
 
 ## Loadtest
 * [Development Setup](https://github.com/QuarkChain/pyquarkchain#development-setup)
