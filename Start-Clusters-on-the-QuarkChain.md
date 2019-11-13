@@ -14,9 +14,9 @@ $ docker run -v /path/to/data:/code/pyquarkchain/quarkchain/cluster/qkc-data/mai
 
 # (optional) if you want to get the data quickly without validating the blocks,
 # you can download a snapshot of the database by running the following command.
-# every 12 hours a snapshot of the database will be taken and uploaded by the QuarkChain team.
+# every 24 hours a snapshot of the database will be taken and uploaded by the QuarkChain team.
 # once you start your cluster using the downloaded database your cluster only need to sync
-# the blocks mined in the past 12 hours or less.
+# the blocks mined in the past 24 hours or less.
 curl https://s3-us-west-2.amazonaws.com/qkcmainnet/data/`curl https://s3-us-west-2.amazonaws.com/qkcmainnet/data/LATEST`.tar.gz --output data.tar.gz
 # if you are in China, use the following instead
 # curl https://s3.cn-north-1.amazonaws.com.cn/qkcmainnet-cn/data/`curl https://s3.cn-north-1.amazonaws.com.cn/qkcmainnet-cn/data/LATEST`.tar.gz --output data.tar.gz
