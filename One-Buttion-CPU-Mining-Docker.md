@@ -6,12 +6,12 @@ Here we provide detailed instructions for starting the mining process using a pr
 # please login in the docker with your username and password
 docker login -u <docker username> -p <docker password>
 
-# NOTE the version should be in sync with the release version, e.g. jyouyj/qkchash_one_button:latest
-$ docker pull jyouyj/qkchash_one_button:latest
+# NOTE the version should be in sync with the release version, e.g. jyouyj/qkchash_with_rotation:qkchashX1.0
+$ docker pull jyouyj/qkchash_with_rotation:qkchashX1.0
 
 # recommend using some window management tool to start
 # different programs, for example `screen` or `tmux`.
-$ docker run -it jyouyj/qkchash_one_button:latest
+$ docker run -it jyouyj/qkchash_with_rotation:qkchashX1.0
 
 # INSIDE the container
 # IMPORTANT: always update coinbase address for mining
