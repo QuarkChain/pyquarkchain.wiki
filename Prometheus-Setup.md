@@ -55,7 +55,7 @@ Open `mainnet/singularity/cluster_config_template.json` and add the prometheus c
   },
   "PROMETHEUS": {
     "INTERVAL": 30,
-    "TOKENS": "QKC",
+    "TOKENS": "QKC,BTC",
     "PORT": 8000
   }
 }
