@@ -51,7 +51,8 @@ If you wanna start a cluster with a prometheus client, your should do some extra
 Open `mainnet/singularity/cluster_config_template.json` and add the prometheus configuration, your can change to your own parameter value, remember to add comma after previous configuration:
 
 ```json
-{
+  ...
+  },
   "PROMETHEUS": {
     "INTERVAL": 30,
     "TOKENS": "QKC",
