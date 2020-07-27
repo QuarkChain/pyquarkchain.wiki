@@ -48,6 +48,8 @@ See the sidebar for more pages and posts.
 * [[Instructions for loadtest|Loadtest]]
 * [TPS Competition Final Leaderboard](https://medium.com/quarkchain-official/tps-competition-final-leaderboard-de6a8a8700a8)
 
+## Tool Usage
+* [[Prometheus Setup]]
 
 ## Further Reading
 1. Bitcoin Whitepaper: http://bitcoin.org/bitcoin.pdf
