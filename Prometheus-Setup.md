@@ -14,7 +14,7 @@ We recommend following [the instruction wiki](https://github.com/QuarkChain/pyqu
 
 ### Cluster Env Setup
 
-- Update the cluster is running with latest pyquarkchain version
+- Update the cluster with latest pyquarkchain version
 - Setup [port forwarding](https://github.com/QuarkChain/pyquarkchain/wiki/Private-Network-Setting%2C-Port-Forwarding) for UDP/TCP 38291 and UDP/TCP 8000.
 Port 8000 is the default prometheus client exposing port, your can change to other available port for your need but remember to change all relative port settings in following steps.
 
