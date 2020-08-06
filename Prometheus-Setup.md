@@ -28,7 +28,7 @@ pip install prometheus_client
 
 Then you can run the script `pyquarkchain/quarkchain/cluster/prom.py` with following options:
 
-- `--enable_count_pbalcne`: Enable the prometheus client to monitor total balance.
+- `--enable_count_balance`: Enable the prometheus client to monitor total balance.
 - `--tokens`: Specified the tokens to be monitored, separated by comma.
 - `--interval`: Time gap between two consecutive queries for monitoring, lower interval may cause performance degradation, default is 30s.
 - `--host`: Socket of the cluster, as well as the JSONRPC port.
