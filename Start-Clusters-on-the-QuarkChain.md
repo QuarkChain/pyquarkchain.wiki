@@ -17,7 +17,7 @@ $ docker run -v /path/to/data:/code/pyquarkchain/quarkchain/cluster/qkc-data/mai
 # every week a snapshot of the database will be taken and uploaded by the QuarkChain team.
 # once you start your cluster using the downloaded database your cluster only need to sync
 # the blocks mined in the past 7 days or less.
-curl https://s3-us-west-2.amazonaws.com/qkcmainnet/data/`curl https://s3-us-west-2.amazonaws.com/qkcmainnet/data/LATEST`.tar.gz --output data.tar.gz
+curl https://s3-us-west-2.amazonaws.com/pyqkcmainnet/data/`curl https://s3-us-west-2.amazonaws.com/pyqkcmainnet/data/LATEST`.tar.gz --output data.tar.gz
 # then should unzip to the right path
 
 # INSIDE the container
