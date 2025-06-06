@@ -37,7 +37,7 @@ Step 4: (Optional) If you want to download data quickly without validating the b
  the blocks mined in the past 12 hours or less.
 
 ```bash
-curl https://s3-us-west-2.amazonaws.com/qkcmainnet/data/`curl https://s3-us-west-2.amazonaws.com/qkcmainnet/data/LATEST`.tar.gz --output data.tar.gz
+curl https://s3-us-west-2.amazonaws.com/pyqkcmainnet/data/`curl https://s3-us-west-2.amazonaws.com/pyqkcmainnet/data/LATEST`.tar.gz --output data.tar.gz
 ```
 
 Step5: Launch the mainnet cluster using the following command
