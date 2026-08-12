@@ -8,9 +8,9 @@ $ docker pull quarkchaindocker/pyquarkchain:<version tag>
 
 # recommend using some window management tool to start
 # different programs, for example `screen` or `tmux`.
-$ docker run -it -p 38291:38291 -p 38391:38391 -p 38491:38491 -p 38291:38291/udp quarkchaindocker/pyquarkchain:<version tag>
+$ docker run -it --ulimit nofile=1048576:1048576 -p 38291:38291 -p 38391:38391 -p 38491:38491 -p 38291:38291/udp quarkchaindocker/pyquarkchain:<version tag>
 # if you already have synced data available, can mount it during running docker (note the -v flag)
-$ docker run -v /path/to/data:/code/pyquarkchain/quarkchain/cluster/qkc-data/mainnet -it -p 38291:38291 -p 38391:38391 -p 38491:38491 -p 38291:38291/udp quarkchaindocker/pyquarkchain:<version tag> 
+$ docker run -v /path/to/data:/code/pyquarkchain/quarkchain/cluster/qkc-data/mainnet -it --ulimit nofile=1048576:1048576 -p 38291:38291 -p 38391:38391 -p 38491:38491 -p 38291:38291/udp quarkchaindocker/pyquarkchain:<version tag> 
 
 # (optional) if you want to get the data quickly without validating the blocks,
 # you can download a snapshot of the database by running the following command.
