@@ -17,7 +17,8 @@ $ docker run -v /path/to/data:/code/pyquarkchain/quarkchain/cluster/qkc-data/mai
 # every month a snapshot of the database will be taken and uploaded by the QuarkChain team.
 # once you start your cluster using the downloaded database, your cluster only needs to sync
 # the blocks mined since the latest monthly snapshot.
-# obtain the Storage Box password from the QuarkChain team via https://linktr.ee/Quark_Chain.
+# obtain the Storage Box password from the QuarkChain team via 
+# https://t.me/quarkchainio or https://discord.com/invite/GbkGhY3qkh.
 # curl will prompt for the password.
 $ curl --fail --location --retry 3 --user 'u446960-sub3' --output VERSION 'https://u446960-sub3.your-storagebox.de/VERSION-PY'
 $ fileName=$(tr -d '\r\n' < VERSION)
