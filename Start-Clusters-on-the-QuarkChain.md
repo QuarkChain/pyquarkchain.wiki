@@ -13,12 +13,16 @@ $ docker run -it --ulimit nofile=1048576:1048576 -p 38291:38291 -p 38391:38391 -
 $ docker run -v /path/to/data:/code/pyquarkchain/quarkchain/cluster/qkc-data/mainnet -it --ulimit nofile=1048576:1048576 -p 38291:38291 -p 38391:38391 -p 38491:38491 -p 38291:38291/udp quarkchaindocker/pyquarkchain:<version tag> 
 
 # (optional) if you want to get the data quickly without validating the blocks,
-# you can download a snapshot of the database by running the following command.
-# every week a snapshot of the database will be taken and uploaded by the QuarkChain team.
-# once you start your cluster using the downloaded database your cluster only need to sync
-# the blocks mined in the past 7 days or less.
-curl https://s3-us-west-2.amazonaws.com/pyqkcmainnet/data/`curl https://s3-us-west-2.amazonaws.com/pyqkcmainnet/data/LATEST`.tar.gz --output data.tar.gz
-# then should unzip to the right path
+# you can download a snapshot of the database from the QuarkChain Storage Box.
+# every month a snapshot of the database will be taken and uploaded by the QuarkChain team.
+# once you start your cluster using the downloaded database, your cluster only needs to sync
+# the blocks mined since the latest monthly snapshot.
+# obtain the Storage Box password from the QuarkChain team via
+# https://discord.me/quarkchain or support@quarkchain.org.
+# curl will prompt for the password.
+$ curl --fail --location --retry 3 --user 'u446960-sub3' --output VERSION 'https://u446960-sub3.your-storagebox.de/VERSION-PY'
+$ fileName=$(tr -d '\r\n' < VERSION)
+$ curl --fail --location --retry 3 --continue-at - --user 'u446960-sub3' --output Archive.py.tar.gz "https://u446960-sub3.your-storagebox.de/$fileName"
 
 # INSIDE the container
 # IMPORTANT: always update coinbase address for mining
