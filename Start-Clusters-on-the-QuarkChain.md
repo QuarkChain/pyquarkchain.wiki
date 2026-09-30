@@ -23,7 +23,6 @@ $ docker run -v /path/to/data:/code/pyquarkchain/quarkchain/cluster/qkc-data/mai
 $ curl --fail --location --retry 3 --user 'u446960-sub3' --output VERSION 'https://u446960-sub3.your-storagebox.de/VERSION-PY'
 $ fileName=$(tr -d '\r\n' < VERSION)
 $ curl --fail --location --retry 3 --continue-at - --user 'u446960-sub3' --output Archive.py.tar.gz "https://u446960-sub3.your-storagebox.de/$fileName"
-
 # then should unzip to the right path
 
 # INSIDE the container
