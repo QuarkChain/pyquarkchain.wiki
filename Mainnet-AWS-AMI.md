@@ -30,11 +30,16 @@ You can use git diff to check the results.
 ```bash
 git diff
 ```
-Step 4: (Optional) If you want to download data quickly without validating the blocks,
- you can download a snapshot of the database by running the following command.
- Every 12 hours a snapshot of the database will be taken and uploaded by the QuarkChain team.
- Once you start your cluster using the downloaded database your cluster only need to sync
- the blocks mined in the past 12 hours or less.
+Step 4: 
+(Optional) If you want to get the data quickly without validating the blocks, you can download a snapshot of the database from the QuarkChain Storage Box. A snapshot is taken and uploaded by the QuarkChain team every month. Once you start your cluster using the downloaded database, your cluster only needs to sync the blocks mined since the latest monthly snapshot.
+
+Obtain the Storage Box password from the QuarkChain team via [[Discord](https://discord.me/quarkchain)](https://discord.me/quarkchain) or [[support@quarkchain.org](mailto:support@quarkchain.org)](mailto:support@quarkchain.org). The following commands will prompt for the password:
+
+```bash
+curl --fail --location --retry 3 --user 'u446960-sub3' --output VERSION 'https://u446960-sub3.your-storagebox.de/VERSION-PY'
+fileName=$(tr -d '\r\n' < VERSION)
+curl --fail --location --retry 3 --continue-at - --user 'u446960-sub3' --output data.tar.gz "https://u446960-sub3.your-storagebox.de/$fileName"
+```
 
 ```bash
 curl https://s3-us-west-2.amazonaws.com/pyqkcmainnet/data/`curl https://s3-us-west-2.amazonaws.com/pyqkcmainnet/data/LATEST`.tar.gz --output data.tar.gz
